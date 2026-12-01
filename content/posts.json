@@ -299,5 +299,14 @@
   "lang": "ar",
   "status": "draft",
   "cover": "assets/img/covers/c12.webp"
+ },
+ {
+  "slug": "ai-2026-12-01-en",
+  "title": "من مشروع فردي إلى منشأة: متى تؤسس كياناتك الرسمية؟",
+  "excerpt": "A strategic guide for founders transitioning from solo operations to structured corporate entities, highlighting key legal, commercial, and operational triggers for incorporation.",
+  "date": "2026-12-01",
+  "lang": "en",
+  "status": "draft",
+  "cover": "assets/img/covers/c13.webp"
  }
 ]
