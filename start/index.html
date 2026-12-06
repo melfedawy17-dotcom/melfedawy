@@ -634,10 +634,9 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 <main id="main">
 <section class="page-hero"><div class="container"><p class="label">Start your project</p><h1>Discuss your project</h1><p class="lead">Before we talk, you can share a few details about your project. This helps me understand your situation and prepare suitable preliminary research before reaching out.</p><p class="iq-meta"><span>Only 2–3 minutes.</span><span>The questionnaire is optional — you can also contact me directly.</span></p></div></section>
 <section class="section"><div class="container intake-wrap">
-<form id="intakeForm" novalidate action="https://formsubmit.co/m.elfedawy17@gmail.com" method="POST" onsubmit="return (window.__iqSubmit ? window.__iqSubmit(event) : true);">
-<input type="hidden" name="_subject" value="New Project Inquiry (direct post)">
-<input type="hidden" name="_captcha" value="false">
-<input type="hidden" name="_template" value="table">
+<form id="intakeForm" novalidate action="https://api.web3forms.com/submit" method="POST" onsubmit="return (window.__iqSubmit ? window.__iqSubmit(event) : true);">
+<input type="hidden" name="access_key" value="5ba1d8a0-21c1-483f-89cc-0b59655067b6">
+<input type="hidden" name="subject" value="New Project Inquiry (direct post)">
 <fieldset class="iq"><legend>01 — What is the nature of the project?</legend><label class="opt"><input type="radio" name="nature" value="New idea" required><span>New idea</span></label><label class="opt"><input type="radio" name="nature" value="Existing project" required><span>Existing project</span></label><label class="opt"><input type="radio" name="nature" value="Expansion or new market entry" required><span>Expansion or new market entry</span></label><label class="opt"><input type="radio" name="nature" value="New product or service" required><span>New product or service</span></label><label class="opt"><input type="radio" name="nature" value="Operations or sales improvement" required><span>Operations or sales improvement</span></label><label class="opt"><input type="radio" name="nature" value="Other" required><span>Other</span></label></fieldset>
 <fieldset class="iq"><legend>02 — What do you need? (multi-select)</legend><label class="opt"><input type="checkbox" name="needs" value="Feasibility study"><span>Feasibility study</span></label><label class="opt"><input type="checkbox" name="needs" value="Market research"><span>Market research</span></label><label class="opt"><input type="checkbox" name="needs" value="Competitor analysis"><span>Competitor analysis</span></label><label class="opt"><input type="checkbox" name="needs" value="Business plan"><span>Business plan</span></label><label class="opt"><input type="checkbox" name="needs" value="Growth strategy"><span>Growth strategy</span></label><label class="opt"><input type="checkbox" name="needs" value="Operations improvement"><span>Operations improvement</span></label><label class="opt"><input type="checkbox" name="needs" value="Product/service launch"><span>Product/service launch</span></label><label class="opt"><input type="checkbox" name="needs" value="Investment decision"><span>Investment decision</span></label><label class="opt"><input type="checkbox" name="needs" value="I need guidance"><span>I need guidance</span></label></fieldset>
 <fieldset class="iq" data-cond-on="2,3"><legend>03 — What stage is the project at?</legend><label class="opt"><input type="radio" name="stage" value="Just an idea" required><span>Just an idea</span></label><label class="opt"><input type="radio" name="stage" value="Ready to start" required><span>Ready to start</span></label><label class="opt"><input type="radio" name="stage" value="Running — slow or stalled growth" required><span>Running — slow or stalled growth</span></label><label class="opt"><input type="radio" name="stage" value="Running — want to expand" required><span>Running — want to expand</span></label></fieldset>
@@ -671,7 +670,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 <div class="iq-ok" id="iqOk" hidden><h2>Your project details were received successfully.</h2><p>I will review the key information before contacting you, and I may need a few extra details to understand the project better.</p><p class="sum-cta"><a class="btn btn-ghost" href="../">Back to home</a></p></div>
 <script>
 (function(){
-  var FS='https://formsubmit.co/ajax/m.elfedawy17@gmail.com';
+  var FS='https://api.web3forms.com/submit'; var W3KEY='5ba1d8a0-21c1-483f-89cc-0b59655067b6';
   var CB_KEY=''; /* CallMeBot apikey — paste here after one-time WhatsApp activation */
   var WA_NUM='96897084191';
   var form=document.getElementById('intakeForm');
@@ -691,7 +690,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
     if(!form.reportValidity()){var bad=form.querySelector(':invalid');if(bad){if(bad.scrollIntoView)bad.scrollIntoView({block:'center',behavior:'smooth'});bad.focus();}return false;}
     var o=collect(); if(!o.consent)return false;
     o._subject='New Project Inquiry — '+(o.name||'')+' ('+(o.country||'')+')';
-    o._captcha='false'; o._template='table';
+    o.access_key=W3KEY; o.subject=o._subject; o.from_name='melfedawy.vercel.app';
     sending(true);
     var fd=new FormData();Object.keys(o).forEach(function(k){fd.append(k,o[k]);});
     var ctl=new AbortController(); var to=setTimeout(function(){ctl.abort();},8000);
@@ -703,8 +702,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
       })
       .catch(function(err){
         clearTimeout(to);
-        if(err && /activation/i.test(err.message||'')){recDone(o,true);}
-        else{iframeSend(o);}
+        iframeSend(o);
       });
     return false;
   };
@@ -869,16 +867,16 @@ var FORM_SENDING='Sending…';
       var d = new FormData(form), o = {};
       d.forEach(function (v, k) { o[k] = v; });
       o._subject = 'Website inquiry — ' + (o.name || '');
-      o._captcha = 'false'; o._template = 'table';
+      o.access_key = '5ba1d8a0-21c1-483f-89cc-0b59655067b6'; o.subject = o._subject; o.from_name = 'melfedawy.vercel.app';
       var btn = form.querySelector('button[type=submit]') || form.querySelector('.btn');
       var note = form.querySelector('.form-note');
       var orig = btn ? btn.textContent : '';
       if (btn) { btn.disabled = true; btn.textContent = FORM_SENDING; }
-      var ctl = new AbortController(); var to = setTimeout(function () { ctl.abort(); }, 100000);
-      fetch('https://formsubmit.co/ajax/m.elfedawy17@gmail.com', { method: 'POST', signal: ctl.signal,
+      var ctl = new AbortController(); var to = setTimeout(function () { ctl.abort(); }, 20000);
+      fetch('https://api.web3forms.com/submit', { method: 'POST', signal: ctl.signal,
         headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' }, body: JSON.stringify(o) })
         .then(function (r) { clearTimeout(to); if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
-        .then(function () {
+        .then(function (j) { if (j && j.success === false) throw new Error('not delivered');
           if (note) { note.textContent = form.getAttribute('data-sent-note') || note.textContent; note.style.color = '#7ED39A'; }
           form.reset();
         })

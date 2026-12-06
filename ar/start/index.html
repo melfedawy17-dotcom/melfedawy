@@ -634,10 +634,9 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 <main id="main">
 <section class="page-hero"><div class="container"><p class="label">ابدأ مشروعك</p><h1>احجز مكالمة تعريفية</h1><p class="lead">قبل أن نتحدث، يمكنك مشاركة بعض التفاصيل عن مشروعك. هذه المعلومات تساعدني على فهم وضعك وإجراء بحث أولي مناسب قبل التواصل معك.</p><p class="iq-meta"><span>2–3 دقائق فقط.</span><span>الاستبيان اختياري — يمكنك أيضاً التواصل مباشرة.</span></p></div></section>
 <section class="section"><div class="container intake-wrap">
-<form id="intakeForm" novalidate action="https://formsubmit.co/m.elfedawy17@gmail.com" method="POST" onsubmit="return (window.__iqSubmit ? window.__iqSubmit(event) : true);">
-<input type="hidden" name="_subject" value="New Project Inquiry (direct post)">
-<input type="hidden" name="_captcha" value="false">
-<input type="hidden" name="_template" value="table">
+<form id="intakeForm" novalidate action="https://api.web3forms.com/submit" method="POST" onsubmit="return (window.__iqSubmit ? window.__iqSubmit(event) : true);">
+<input type="hidden" name="access_key" value="5ba1d8a0-21c1-483f-89cc-0b59655067b6">
+<input type="hidden" name="subject" value="New Project Inquiry (direct post)">
 <fieldset class="iq"><legend>01 — ما طبيعة المشروع؟</legend><label class="opt"><input type="radio" name="nature" value="فكرة جديدة" required><span>فكرة جديدة</span></label><label class="opt"><input type="radio" name="nature" value="مشروع قائم" required><span>مشروع قائم</span></label><label class="opt"><input type="radio" name="nature" value="توسع أو دخول سوق جديد" required><span>توسع أو دخول سوق جديد</span></label><label class="opt"><input type="radio" name="nature" value="منتج أو خدمة جديدة" required><span>منتج أو خدمة جديدة</span></label><label class="opt"><input type="radio" name="nature" value="تحسين عمليات أو مبيعات" required><span>تحسين عمليات أو مبيعات</span></label><label class="opt"><input type="radio" name="nature" value="أخرى" required><span>أخرى</span></label></fieldset>
 <fieldset class="iq"><legend>02 — ماذا تحتاج؟ (اختيار متعدد)</legend><label class="opt"><input type="checkbox" name="needs" value="دراسة جدوى"><span>دراسة جدوى</span></label><label class="opt"><input type="checkbox" name="needs" value="بحث سوق"><span>بحث سوق</span></label><label class="opt"><input type="checkbox" name="needs" value="تحليل منافسين"><span>تحليل منافسين</span></label><label class="opt"><input type="checkbox" name="needs" value="خطة عمل"><span>خطة عمل</span></label><label class="opt"><input type="checkbox" name="needs" value="استراتيجية نمو"><span>استراتيجية نمو</span></label><label class="opt"><input type="checkbox" name="needs" value="تحسين عمليات"><span>تحسين عمليات</span></label><label class="opt"><input type="checkbox" name="needs" value="إطلاق منتج أو خدمة"><span>إطلاق منتج أو خدمة</span></label><label class="opt"><input type="checkbox" name="needs" value="قرار استثماري"><span>قرار استثماري</span></label><label class="opt"><input type="checkbox" name="needs" value="أحتاج توجيهاً"><span>أحتاج توجيهاً</span></label></fieldset>
 <fieldset class="iq" data-cond-on="2,3"><legend>03 — في أي مرحلة يوجد المشروع؟</legend><label class="opt"><input type="radio" name="stage" value="مجرد فكرة" required><span>مجرد فكرة</span></label><label class="opt"><input type="radio" name="stage" value="جاهز للبدء" required><span>جاهز للبدء</span></label><label class="opt"><input type="radio" name="stage" value="يعمل — النمو بطيء أو متوقف" required><span>يعمل — النمو بطيء أو متوقف</span></label><label class="opt"><input type="radio" name="stage" value="يعمل — أريد التوسع" required><span>يعمل — أريد التوسع</span></label></fieldset>
@@ -671,7 +670,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 <div class="iq-ok" id="iqOk" hidden><h2>تم استلام معلومات مشروعك بنجاح.</h2><p>سأراجع المعلومات الأساسية قبل التواصل معك، وقد أحتاج إلى بعض التفاصيل الإضافية لفهم المشروع بشكل أفضل.</p><p class="sum-cta"><a class="btn btn-ghost" href="../">العودة للرئيسية</a></p></div>
 <script>
 (function(){
-  var FS='https://formsubmit.co/ajax/m.elfedawy17@gmail.com';
+  var FS='https://api.web3forms.com/submit'; var W3KEY='5ba1d8a0-21c1-483f-89cc-0b59655067b6';
   var CB_KEY=''; /* CallMeBot apikey — paste here after one-time WhatsApp activation */
   var WA_NUM='96897084191';
   var form=document.getElementById('intakeForm');
@@ -691,7 +690,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
     if(!form.reportValidity()){var bad=form.querySelector(':invalid');if(bad){if(bad.scrollIntoView)bad.scrollIntoView({block:'center',behavior:'smooth'});bad.focus();}return false;}
     var o=collect(); if(!o.consent)return false;
     o._subject='New Project Inquiry — '+(o.name||'')+' ('+(o.country||'')+')';
-    o._captcha='false'; o._template='table';
+    o.access_key=W3KEY; o.subject=o._subject; o.from_name='melfedawy.vercel.app';
     sending(true);
     var fd=new FormData();Object.keys(o).forEach(function(k){fd.append(k,o[k]);});
     var ctl=new AbortController(); var to=setTimeout(function(){ctl.abort();},8000);
@@ -703,8 +702,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
       })
       .catch(function(err){
         clearTimeout(to);
-        if(err && /activation/i.test(err.message||'')){recDone(o,true);}
-        else{iframeSend(o);}
+        iframeSend(o);
       });
     return false;
   };
@@ -869,16 +867,16 @@ var FORM_SENDING='جارٍ الإرسال…';
       var d = new FormData(form), o = {};
       d.forEach(function (v, k) { o[k] = v; });
       o._subject = 'Website inquiry — ' + (o.name || '');
-      o._captcha = 'false'; o._template = 'table';
+      o.access_key = '5ba1d8a0-21c1-483f-89cc-0b59655067b6'; o.subject = o._subject; o.from_name = 'melfedawy.vercel.app';
       var btn = form.querySelector('button[type=submit]') || form.querySelector('.btn');
       var note = form.querySelector('.form-note');
       var orig = btn ? btn.textContent : '';
       if (btn) { btn.disabled = true; btn.textContent = FORM_SENDING; }
-      var ctl = new AbortController(); var to = setTimeout(function () { ctl.abort(); }, 100000);
-      fetch('https://formsubmit.co/ajax/m.elfedawy17@gmail.com', { method: 'POST', signal: ctl.signal,
+      var ctl = new AbortController(); var to = setTimeout(function () { ctl.abort(); }, 20000);
+      fetch('https://api.web3forms.com/submit', { method: 'POST', signal: ctl.signal,
         headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' }, body: JSON.stringify(o) })
         .then(function (r) { clearTimeout(to); if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
-        .then(function () {
+        .then(function (j) { if (j && j.success === false) throw new Error('not delivered');
           if (note) { note.textContent = form.getAttribute('data-sent-note') || note.textContent; note.style.color = '#7ED39A'; }
           form.reset();
         })
