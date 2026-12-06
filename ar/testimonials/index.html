@@ -792,7 +792,7 @@ var FORM_SENDING='جارٍ الإرسال…';
       var note = form.querySelector('.form-note');
       var orig = btn ? btn.textContent : '';
       if (btn) { btn.disabled = true; btn.textContent = FORM_SENDING; }
-      var ctl = new AbortController(); var to = setTimeout(function () { ctl.abort(); }, 45000);
+      var ctl = new AbortController(); var to = setTimeout(function () { ctl.abort(); }, 100000);
       fetch('https://formsubmit.co/ajax/m.elfedawy17@gmail.com', { method: 'POST', signal: ctl.signal,
         headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' }, body: JSON.stringify(o) })
         .then(function (r) { clearTimeout(to); if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
