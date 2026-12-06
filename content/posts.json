@@ -56,8 +56,9 @@
   "excerpt": "التوسع من السوق المصري إلى أسواق الخليج يتطلب أكثر من مجرد نقل العمليات؛ إنه يحتاج إلى فهم دقيق للفروق الجوهرية في القوة الشرائية، وهيكل التكاليف، والمنظومة التنظيمية لضمان استدامة النمو.",
   "date": "2026-09-24",
   "lang": "ar",
-  "status": "draft",
-  "cover": "assets/img/covers/c10.webp"
+  "status": "published",
+  "cover": "assets/img/covers/c10.webp",
+  "url": "/ar/insights/gulf-market-entry-differences/"
  },
  {
   "slug": "ai-2026-09-25",
@@ -108,8 +109,9 @@
   "excerpt": "دليل تنفيذي يوضح كيفية تصميم هيكل أسعار وباقات متدرجة تحمي هوامش الربح وتوجه قرارات العملاء دون الانزلاق إلى فخ الخصومات العشوائية.",
   "date": "2026-09-28",
   "lang": "ar",
-  "status": "draft",
-  "cover": "assets/img/covers/c09.webp"
+  "status": "published",
+  "cover": "assets/img/covers/c09.webp",
+  "url": "/ar/insights/pricing-ladder-protect-margin/"
  },
  {
   "slug": "ai-2026-09-30-en",
@@ -131,12 +133,13 @@
  },
  {
   "slug": "ai-2026-10-04-en",
-  "title": "هل فكرة مشروعك تستحق التنفيذ؟ 5 أسئلة تجيب قبل ما تصرف جنيه",
-  "excerpt": "Before committing capital, leases, or technical resources, founders must stress-test their assumptions. Here are five foundational questions to determine if your business idea holds commercial merit.",
+  "title": "Is Your Business Idea Worth Executing? Five Questions",
+  "excerpt": "Five questions to test an idea before you register a company or build anything: the friction you remove, who actually pays, and what proves demand.",
   "date": "2026-10-04",
   "lang": "en",
-  "status": "draft",
-  "cover": "assets/img/covers/c01.webp"
+  "status": "published",
+  "cover": "assets/img/covers/c01.webp",
+  "url": "/insights/is-your-business-idea-worth-it/"
  },
  {
   "slug": "ai-2026-10-07",
@@ -144,17 +147,19 @@
   "excerpt": "دليل تنفيذي يوضح الفروق الجوهرية بين دراسة الجدوى وخطة العمل، لمساعدتك في اتخاذ القرار الاستثماري الصحيح وتحديد الخطوة الأولى لبدء مشروعك بأمان.",
   "date": "2026-10-07",
   "lang": "ar",
-  "status": "draft",
-  "cover": "assets/img/covers/c04.webp"
+  "status": "published",
+  "cover": "assets/img/covers/c04.webp",
+  "url": "/ar/insights/feasibility-vs-business-plan/"
  },
  {
   "slug": "ai-2026-10-09-en",
-  "title": "تسعير المنتج الجديد: ثلاثة نماذج وأيها يناسب مشروعك",
-  "excerpt": "Selecting the right pricing model for a new product is a strategic decision that shapes positioning, margins, and market penetration. Here is an executive review of three core models.",
+  "title": "Pricing a New Product: Three Models and How to Choose",
+  "excerpt": "Cost-plus, value-based and competitive pricing: what each model protects, where it fails, and how to choose one for a new product without burning margin.",
   "date": "2026-10-09",
   "lang": "en",
-  "status": "draft",
-  "cover": "assets/img/covers/c06.webp"
+  "status": "published",
+  "cover": "assets/img/covers/c06.webp",
+  "url": "/insights/new-product-pricing-models/"
  },
  {
   "slug": "ai-2026-10-10",
@@ -257,21 +262,23 @@
  },
  {
   "slug": "ai-2026-10-19-en",
-  "title": "نقطة التعادل: كم وحدة تبيع قبل أن تربح؟",
-  "excerpt": "A direct executive guide to calculating break-even volume, understanding unit economics, and establishing the operational baseline required for sustainable profitability.",
+  "title": "Break-Even Volume: How Many Units Before You Profit",
+  "excerpt": "Revenue can hide an eroding capital base. How to separate fixed from variable costs, calculate the break-even line, and read what it says before you commit capital.",
   "date": "2026-10-19",
   "lang": "en",
-  "status": "draft",
-  "cover": "assets/img/covers/c16.webp"
+  "status": "published",
+  "cover": "assets/img/covers/c16.webp",
+  "url": "/insights/break-even-volume/"
  },
  {
   "slug": "ai-2026-10-21-en",
-  "title": "توظيف أول موظف: متى ولمن وكيف تحسبها؟",
-  "excerpt": "A strategic framework for business founders evaluating their first key hire: identifying operational inflection points, defining functional roles, and calculating financial viability with precision.",
+  "title": "Hiring Your First Employee: When, Whom and How to Cost It",
+  "excerpt": "The first hire is a capital allocation decision, not a milestone. When your own bandwidth becomes the ceiling, which role to fill first, and how to cost it.",
   "date": "2026-10-21",
   "lang": "en",
-  "status": "draft",
-  "cover": "assets/img/covers/c02.webp"
+  "status": "published",
+  "cover": "assets/img/covers/c02.webp",
+  "url": "/insights/hiring-your-first-employee/"
  },
  {
   "slug": "ai-2026-10-22-en",
@@ -288,8 +295,9 @@
   "excerpt": "تختلف متطلبات البنوك وجهات التمويل جذريًا عن تطلعات المستثمرين؛ فالممول لا يبحث عن وعود النمو الصاروخي، بل يركز على إدارة المخاطر والقدرة على سداد أصل القرض والفوائد بانتظام.",
   "date": "2026-10-29",
   "lang": "ar",
-  "status": "draft",
-  "cover": "assets/img/covers/c10.webp"
+  "status": "published",
+  "cover": "assets/img/covers/c10.webp",
+  "url": "/ar/insights/bankable-feasibility-study/"
  },
  {
   "slug": "ai-2026-10-31",
