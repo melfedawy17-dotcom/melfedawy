@@ -13,6 +13,22 @@
  ],
  "headers": [
   {
+   "source": "/diag/(.*)",
+   "headers": [{"key": "X-Robots-Tag", "value": "noindex, nofollow"}]
+  },
+  {
+   "source": "/diag",
+   "headers": [{"key": "X-Robots-Tag", "value": "noindex, nofollow"}]
+  },
+  {
+   "source": "/ar/diag/(.*)",
+   "headers": [{"key": "X-Robots-Tag", "value": "noindex, nofollow"}]
+  },
+  {
+   "source": "/ar/diag",
+   "headers": [{"key": "X-Robots-Tag", "value": "noindex, nofollow"}]
+  },
+  {
    "source": "/(.*)",
    "headers": [
     {

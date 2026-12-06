@@ -594,6 +594,9 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
     }
   },2500);
   if(!/^https?:/.test(location.protocol))return;
+  /* explicit language URLs always win: only the site root may auto-redirect */
+  var pth=location.pathname.replace(/index\.html$/,'');
+  if(pth!=='/')return;
   var saved=null;try{saved=localStorage.getItem('mf-lang')}catch(e){}
   var lang=document.documentElement.lang;
   var alt=document.querySelector('link[rel="alternate"][hreflang="'+(lang==='en'?'ar':'en')+'"]');
@@ -617,11 +620,11 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
     <nav class="links" id="navLinks" aria-label="Primary">
       <a href="../about/">عن محمد</a>
       <a href="../services/">الخدمات</a>
-      <a href="../#work">دراسات الحالة</a>
+      <a href="../work/">دراسات الحالة</a>
       <a href="../insights/">المقالات</a>
       <a href="../#contact">تواصل</a>
       <a class="lang-switch" href="../../about/" data-lang-set="en">EN</a>
-      <a class="btn btn-gold btn-sm" href="../start/">ناقش مشروعك</a>
+      <a class="btn btn-gold btn-sm" href="../start/">احجز مكالمة تعريفية</a>
     </nav>
     <button class="burger" aria-expanded="false" aria-controls="navLinks" aria-label="القائمة">
       <span></span><span></span><span></span>
@@ -637,7 +640,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
   <div class="timeline"><div class="tl-item"><div class="tl-card"><div class="tl-head"><h3>تنفيذي — تطوير الأعمال وتشغيل المشاريع</h3><span class="tl-org">Arabia Herbal</span></div><div class="tl-meta"><span>2017 — حتى الآن</span><span>مصر</span><span class="ind">تصنيع الأغذية والمنتجات الطبيعية</span></div><ul><li>إدارة الأنشطة التشغيلية بما يضمن إنتاجًا عالي الجودة.</li><li>إطلاق خطوط إنتاج جديدة تشمل التوابل والمنتجات الغذائية الصحية والزيوت الطبيعية والعناية بالبشرة.</li><li>تطوير استراتيجيات النمو والتسويق بما زاد الإيرادات والحصة السوقية.</li></ul></div></div><div class="tl-item"><div class="tl-card"><div class="tl-head"><h3>مستشار أعمال مستقل</h3><span class="tl-org">دراسات الجدوى وخطط الأعمال</span></div><div class="tl-meta"><span>2020 — حتى الآن</span><span class="ind">استشارات للشركات الناشئة والمنشآت الصغيرة</span></div><ul><li>إعداد دراسات جدوى تفصيلية وتحليلات سوق للشركات الناشئة والمنشآت الصغيرة والمتوسطة.</li><li>تطوير خطط تشغيلية واستراتيجيات نمو.</li><li>تقديم استشارات استراتيجية لزيادة الإيرادات وتحسين الكفاءة.</li></ul></div></div><div class="tl-item"><div class="tl-card"><div class="tl-head"><h3>تنفيذي / مدير عام — عمليات المنصة وإدارة المشاريع</h3><span class="tl-org">منصة الجامع</span></div><div class="tl-meta"><span>أبريل 2025 — نوفمبر 2025</span><span>مصر</span><span class="ind">خدمات تعليمية عبر الإنترنت</span></div><ul><li>إدارة العمليات اليومية تشمل إنتاج المحتوى والتصوير والمونتاج.</li><li>تطوير استراتيجيات تشغيلية عززت أداء المنصة وتفاعل المستخدمين.</li><li>الإشراف على المشاريع من التخطيط إلى التنفيذ ضمن الميزانية والجداول الزمنية.</li></ul></div></div></div>
   <div class="training"><span class="train-badge">ورشة وبرنامج تدريبي — ليس وظيفة</span><h3>برنامج استشارات الأعمال — Digital Investors</h3><div class="tl-meta"><span>أكتوبر 2022 — يناير 2023</span><span>مصر · عن بُعد</span></div><p>إتمام برنامج تدريبي وورشة عمل تطبيقية في استشارات الأعمال ركّز على:</p><div class="topics"><span>الإدارة المؤسسية</span><span>استراتيجية الأعمال</span><span>القيادة التنظيمية</span><span>كفاءة التشغيل</span><span>علاقات المستثمرين</span><span>التواصل المالي</span><span>إدارة أصحاب المصلحة</span><span>استراتيجية الاستثمار</span><span>تخطيط استمرارية الأعمال</span><span>تقييم المخاطر</span><span>خطط الطوارئ</span><span>اتخاذ القرار الاستراتيجي</span><span>دراسات حالة أعمال واقعية</span></div></div>
 </div></section>
-<section class="section section-alt" id="industries"><div class="container ind-in"><div class="ind-copy"><p class="label" data-reveal>القطاعات والخبرة</p><h2 data-reveal>حيث أنجزتُ العمل فعليًا.</h2><p class="section-note" data-reveal>مجالات خبرة مهنية — وليست قائمة عملاء.</p><div class="ind-img" data-reveal><img data-dyn="industries" src="../../assets/img/industry-ops.jpg?v=20260923a" alt="مجالات خبرة مهنية — وليست قائمة عملاء." loading="lazy"><span class="illu">صورة توضيحية</span></div></div><div class="ind-rows" data-reveal><div class="ind-row"><div><h3>المنتجات الغذائية والطبيعية</h3><p>تصنيع · تطوير منتج · علامة خاصة · توسع سوقي</p></div><a href="../work/new-product-line-launches/">عرض دراسة الحالة <span class="ar">&#8594;</span></a></div><div class="ind-row"><div><h3>المنظفات والتصنيع الكيميائي</h3><p>إنتاج البودر والسوائل · المعدات والموردون · خطط السوق والتوزيع</p></div><a href="../work/detergents-plant-zero-to-production/">عرض دراسة الحالة <span class="ar">&#8594;</span></a></div><div class="ind-row"><div><h3>الضيافة: الكافيهات والمطاعم</h3><p>دراسات جدوى · اختيار الفريق · الموردون والخامات · خطط الافتتاح</p></div><a href="../work/cafe-restaurant-feasibility-to-opening/">عرض دراسة الحالة <span class="ar">&#8594;</span></a></div><div class="ind-row"><div><h3>الشركات الناشئة والمنشآت الصغيرة</h3><p>خطط أعمال · جدوى · نمو · عمليات</p></div><a href="../work/startup-feasibility-strategic-planning/">عرض دراسة الحالة <span class="ar">&#8594;</span></a></div><div class="ind-row"><div><h3>الخدمات التعليمية والرقمية</h3><p>تشغيل · إدارة مشاريع · نمو</p></div></div></div></div></section>
+<section class="section section-alt" id="industries"><div class="container ind-in"><div class="ind-copy"><p class="label" data-reveal>القطاعات والخبرة</p><h2 data-reveal>حيث أنجزتُ العمل فعليًا.</h2><p class="section-note" data-reveal>مجالات خبرة مهنية — وليست قائمة عملاء.</p><div class="ind-img" data-reveal><img data-dyn="industries" src="../../assets/img/industry-ops.jpg?v=20260923a" alt="مجالات خبرة مهنية — وليست قائمة عملاء." loading="lazy"></div></div><div class="ind-rows" data-reveal><div class="ind-row"><div><h3>المنتجات الغذائية والطبيعية</h3><p>تصنيع · تطوير منتج · علامة خاصة · توسع سوقي</p></div><a href="../work/new-product-line-launches/">عرض دراسة الحالة <span class="ar">&#8594;</span></a></div><div class="ind-row"><div><h3>المنظفات والتصنيع الكيميائي</h3><p>إنتاج البودر والسوائل · المعدات والموردون · خطط السوق والتوزيع</p></div><a href="../work/detergents-plant-zero-to-production/">عرض دراسة الحالة <span class="ar">&#8594;</span></a></div><div class="ind-row"><div><h3>الضيافة: الكافيهات والمطاعم</h3><p>دراسات جدوى · اختيار الفريق · الموردون والخامات · خطط الافتتاح</p></div><a href="../work/cafe-restaurant-feasibility-to-opening/">عرض دراسة الحالة <span class="ar">&#8594;</span></a></div><div class="ind-row"><div><h3>الشركات الناشئة والمنشآت الصغيرة</h3><p>خطط أعمال · جدوى · نمو · عمليات</p></div><a href="../work/startup-feasibility-strategic-planning/">عرض دراسة الحالة <span class="ar">&#8594;</span></a></div><div class="ind-row"><div><h3>الخدمات التعليمية والرقمية</h3><p>تشغيل · إدارة مشاريع · نمو</p></div></div></div></div></section>
 <section class="section" id="expertise"><div class="container">
   <p class="label" data-reveal>خبرات أساسية</p>
   <h2 data-reveal>عمقٌ حيث يهم.</h2>
@@ -656,21 +659,21 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
       <h4>استكشف</h4>
       <a href="../#about">عن محمد</a>
       <a href="../#services">الخدمات</a>
-      <a href="../#work">دراسات الحالة</a>
+      <a href="../work/">دراسات الحالة</a>
       <a href="../insights/">المقالات</a>
       <a href="../#contact">تواصل</a>
     </div>
     <div class="f-col">
       <h4>تواصل</h4>
       <a href="https://www.linkedin.com/in/mohamed-elfedawy-3b3b94b0/" target="_blank" rel="noopener">LinkedIn</a>
-      <a href="https://wa.me/201146905560?text=%D9%85%D8%B1%D8%AD%D8%A8%D9%8B%D8%A7%20%D9%85%D8%AD%D9%85%D8%AF%D8%8C%20%D8%A3%D9%88%D8%AF%20%D9%85%D9%86%D8%A7%D9%82%D8%B4%D8%A9%20%D9%81%D8%B1%D8%B5%D8%A9%20%D8%B9%D9%85%D9%84%20%D9%85%D8%B9%D9%83." target="_blank" rel="noopener">WhatsApp</a>
+      <a href="https://wa.me/96897084191?text=%D9%85%D8%B1%D8%AD%D8%A8%D9%8B%D8%A7%20%D9%85%D8%AD%D9%85%D8%AF%D8%8C%20%D8%A3%D9%88%D8%AF%20%D9%85%D9%86%D8%A7%D9%82%D8%B4%D8%A9%20%D9%81%D8%B1%D8%B5%D8%A9%20%D8%B9%D9%85%D9%84%20%D9%85%D8%B9%D9%83." target="_blank" rel="noopener">WhatsApp</a>
       <a href="https://www.facebook.com/share/1HVUxeWwFy/" target="_blank" rel="noopener">Facebook</a>
       <a href="mailto:m.elfedawy17@gmail.com">m.elfedawy17@gmail.com</a>
     </div>
   </div>
   <div class="container f-bottom"><p>© 2026 محمد الفداوي. جميع الحقوق محفوظة.</p></div>
 </footer>
-<a class="wa-float" href="https://wa.me/201146905560?text=%D9%85%D8%B1%D8%AD%D8%A8%D9%8B%D8%A7%20%D9%85%D8%AD%D9%85%D8%AF%D8%8C%20%D8%A3%D9%88%D8%AF%20%D9%85%D9%86%D8%A7%D9%82%D8%B4%D8%A9%20%D9%81%D8%B1%D8%B5%D8%A9%20%D8%B9%D9%85%D9%84%20%D9%85%D8%B9%D9%83." target="_blank" rel="noopener" aria-label="تواصل عبر واتساب">
+<a class="wa-float" href="https://wa.me/96897084191?text=%D9%85%D8%B1%D8%AD%D8%A8%D9%8B%D8%A7%20%D9%85%D8%AD%D9%85%D8%AF%D8%8C%20%D8%A3%D9%88%D8%AF%20%D9%85%D9%86%D8%A7%D9%82%D8%B4%D8%A9%20%D9%81%D8%B1%D8%B5%D8%A9%20%D8%B9%D9%85%D9%84%20%D9%85%D8%B9%D9%83." target="_blank" rel="noopener" aria-label="تواصل عبر واتساب">
   <svg viewBox="0 0 32 32" width="26" height="26" fill="currentColor" aria-hidden="true"><path d="M16 3C9.4 3 4 8.3 4 14.9c0 2.6.8 5 2.3 7L4 29l7.3-2.2c1.5.8 3.1 1.2 4.7 1.2 6.6 0 12-5.3 12-11.9S22.6 3 16 3zm0 21.8c-1.5 0-3-.4-4.3-1.1l-.5-.3-4.3 1.3 1.3-4.1-.3-.5c-1.1-1.6-1.7-3.4-1.7-5.2C6.2 9.6 10.6 5.2 16 5.2s9.8 4.4 9.8 9.7-4.4 9.9-9.8 9.9zm5.4-7.3c-.3-.1-1.7-.9-2-1s-.5-.1-.7.1-.8 1-.9 1.2-.3.2-.6.1c-.3-.2-1.2-.5-2.3-1.4-.9-.8-1.4-1.7-1.6-2s0-.5.1-.6l.5-.6c.1-.2.2-.3.3-.5s0-.4 0-.5-.7-1.6-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.4s1 2.8 1.2 3c.1.2 2 3.1 4.9 4.3.7.3 1.2.5 1.6.6.7.2 1.3.2 1.8.1.6-.1 1.7-.7 1.9-1.4.2-.7.2-1.2.2-1.4-.1-.1-.3-.2-.6-.3z"/></svg>
 </a>
 <div class="modal" id="workModal" role="dialog" aria-modal="true" aria-labelledby="wmTitle" hidden>
@@ -1062,7 +1065,7 @@ var FORM_SENDING='جارٍ الإرسال…';
       '<div class="t-who"><span class="t-ava">' + esc((rv.name || '?')[0]) + '</span><span><span class="n">' + esc(rv.name || '') + '</span><br><span class="r">' + esc(role || '') + '</span></span></div></article>';
   }
   function aggHtml(T, lang) {
-    var of = lang === 'ar' ? '/ ٥' : '/ 5';
+    var of = lang === 'ar' ? '/ 5' : '/ 5';
     var title = lang === 'ar' ? T.agg_title_ar : T.agg_title_en;
     return '<div class="agg"><span class="big">' + esc(T.agg) + '</span><span class="of">' + of + '</span><div class="t">' + esc(title) + '</div>' + STARS45 + '</div>';
   }
