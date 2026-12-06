@@ -4,9 +4,9 @@
 <meta name="google-site-verification" content="PcJyTX5iE1elYzcJXejceFkFYqYCufDp_vlkgDYW5Cc">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Trust built on real experience. | Mohamed Elfedawy</title>
-<meta name="description" content="Client ratings across ten criteria and verified client reviews from completed consulting engagements.">
-<meta name="keywords" content="Mohamed Elfedawy, Business Consultant, Business Setup Consultant, Business Development Consultant, Feasibility Studies, Business Plan Consultant, Market Research Consultant, Startup Consultant, SME Consultant, Business Strategy Consultant, Business Development Egypt, Business Consultant Egypt, Business Planning, Business Growth, Operations Management, Project Management">
+<title>Client Reviews &amp; Ratings — 4.5 Average | Mohamed Elfedawy</title>
+<meta name="description" content="Verified client reviews and ratings across ten criteria from completed consulting engagements — feasibility, business plans, market research and operations.">
+<meta name="keywords" content="Mohamed Elfedawy, Business Consultant Oman, Business Consultant Gulf, Feasibility Studies Oman, Feasibility Study Consultant, Business Plan Consultant, Market Research Consultant, Business Development Consultant, Business Development Oman, Startup Consultant, SME Consultant, Business Strategy Consultant, Market Entry Gulf, Operations Management, Project Management">
 <meta name="author" content="Mohamed Elfedawy">
 <link rel="canonical" href="https://melfedawy.vercel.app/testimonials/">
 <meta name="theme-color" content="#090C11">
@@ -15,15 +15,15 @@
 <link rel="alternate" hreflang="ar" href="https://melfedawy.vercel.app/ar/testimonials/">
 <link rel="alternate" hreflang="x-default" href="https://melfedawy.vercel.app/testimonials/">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Trust built on real experience. | Mohamed Elfedawy">
-<meta property="og:description" content="Client ratings across ten criteria and verified client reviews from completed consulting engagements.">
+<meta property="og:title" content="Client Reviews &amp; Ratings — 4.5 Average | Mohamed Elfedawy">
+<meta property="og:description" content="Verified client reviews and ratings across ten criteria from completed consulting engagements — feasibility, business plans, market research and operations.">
 <meta property="og:image" content="../assets/img/brand/og-card.png">
 <link rel="icon" type="image/png" href="../assets/img/brand/favicon.png">
 <link rel="apple-touch-icon" href="../assets/img/brand/apple-touch.png">
 <meta property="og:locale" content="en_US">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Trust built on real experience. | Mohamed Elfedawy">
-<meta name="twitter:description" content="Client ratings across ten criteria and verified client reviews from completed consulting engagements.">
+<meta name="twitter:title" content="Client Reviews &amp; Ratings — 4.5 Average | Mohamed Elfedawy">
+<meta name="twitter:description" content="Verified client reviews and ratings across ten criteria from completed consulting engagements — feasibility, business plans, market research and operations.">
 <meta name="twitter:image" content="../assets/img/brand/og-card.png">
 <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -616,7 +616,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 <a class="skip" href="#main">Skip to content</a>
 <header class="nav" id="top">
   <div class="container nav-in">
-    <a class="logo" href="../" aria-label="Mohamed Elfedawy — Business Consultant"><img src="../assets/img/brand/logo-mark.png" alt="Mohamed Elfedawy — Business Consultant"></a>
+    <a class="logo" href="../" aria-label="Mohamed Elfedawy — Business Consultant"><img src="../assets/img/brand/logo-mark.png" alt="Mohamed Elfedawy — Business Consultant" width="240" height="179" decoding="async"></a>
     <nav class="links" id="navLinks" aria-label="Primary">
       <a href="../about/">About</a>
       <a href="../services/">Services</a>
@@ -642,7 +642,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 <footer class="footer">
   <div class="container footer-in">
     <div class="f-brand">
-      <a class="logo" href="../" aria-label="Mohamed Elfedawy — Business Consultant"><img src="../assets/img/brand/logo-stack.png" alt="Mohamed Elfedawy — Business Consultant"></a>
+      <a class="logo" href="../" aria-label="Mohamed Elfedawy — Business Consultant"><img src="../assets/img/brand/logo-stack.png" alt="Mohamed Elfedawy — Business Consultant" width="480" height="257" decoding="async"></a>
       <p class="f-tag">Business Consulting · Business Development · Strategy · Operations</p>
       <p class="f-blurb" data-cms="footer.blurb">Business consulting, business development, strategy, and operations — from idea to execution.</p>
       <p class="f-line">Strategy. Execution. Measurable growth.</p>
@@ -959,7 +959,7 @@ var FORM_SENDING='Sending…';
       posts = posts.filter(function (p) { return p.status !== 'draft'; }).slice().sort(function (a, b) { return (b.date || '').localeCompare(a.date || ''); });
       grid.innerHTML = posts.map(function (p) {
         return '<a class="post-card" href="read.html?slug=' + encodeURIComponent(p.slug) + '">' +
-          '<span class="post-thumb"><img loading="lazy" src="' + root + vs(p.cover || 'assets/img/case-feasibility.jpg') + '" alt=""></span>' +
+          '<span class="post-thumb"><img loading="lazy" src="' + root + vs(p.cover || 'assets/img/case-feasibility.jpg') + '" alt="' + esc(p.title || '') + '"></span>' +
           '<span class="post-body-in"><span class="post-meta">' + fmtDate(p.date, p.lang) +
           ' <i class="lang-badge">' + (p.lang === 'ar' ? 'عربي' : 'EN') + '</i></span>' +
           '<h3>' + esc(p.title) + '</h3><p>' + esc(p.excerpt || '') + '</p></span></a>';
@@ -996,7 +996,7 @@ var FORM_SENDING='Sending…';
         view.innerHTML =
           '<p class="post-meta">' + fmtDate(p.date, p.lang) + ' <i class="lang-badge">' + (p.lang === 'ar' ? 'عربي' : 'EN') + '</i></p>' +
           '<h1>' + esc(p.title) + '</h1>' +
-          (p.cover ? '<img class="article-cover" src="' + root + vs(p.cover) + '" alt="">' : '') +
+          (p.cover ? '<img class="article-cover" src="' + root + vs(p.cover) + '" alt="' + esc(p.title || '') + '">' : '') +
           md2html(md) + share;
       }).catch(function () { view.innerHTML = '<p class="err-note">Could not load the article body.</p>'; });
     }).catch(function () { view.innerHTML = '<p class="err-note">Could not load articles index.</p>'; });
@@ -1010,7 +1010,7 @@ var FORM_SENDING='Sending…';
       if (!items.length) return;
       var html = items.map(function (it, n) {
         return '<button class="case-card" data-work="' + n + '" type="button">' +
-          '<span class="case-thumb"><img loading="lazy" src="' + root + vs(it.img || 'assets/img/case-growth.jpg') + '" alt=""></span>' +
+          '<span class="case-thumb"><img loading="lazy" src="' + root + vs(it.img || 'assets/img/case-growth.jpg') + '" alt="' + esc(it.title || '') + '"></span>' +
           '<span class="case-body-in"><h3>' + esc(it.title) + '</h3><span class="case-res">' + esc(it.result || '') + '</span>' +
           '<p>' + esc(it.desc || '') + '</p></span></button>';
       }).join('');
@@ -1032,6 +1032,7 @@ var FORM_SENDING='Sending…';
         modal.querySelector('.wm-extra').innerHTML = ex;
         var img = modal.querySelector('.wm-img');
         img.src = root + vs(it.img || 'assets/img/case-growth.jpg');
+        img.alt = it.title || '';
         modal.hidden = false;
         document.body.style.overflow = 'hidden';
       });
