@@ -715,7 +715,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
      if(!r.ok||String(j.success)==='false')throw new Error('send failed');return j;});})
    .then(function(){fin();})
    .catch(function(){fail();});
- function fin(){f.hidden=true;var e=document.getElementById('magErr');if(e)e.hidden=true;var d=document.getElementById('magDone');d.hidden=false;
+ function fin(){f.hidden=true;f.style.display="none";var e=document.getElementById('magErr');if(e)e.hidden=true;var d=document.getElementById('magDone');d.hidden=false;
    document.getElementById('magWa').href=waHref;}
  function fail(){if(btn){btn.disabled=false;btn.textContent=btnTxt;}
    var e=document.getElementById('magErr');
