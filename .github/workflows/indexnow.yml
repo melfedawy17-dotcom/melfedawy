@@ -19,7 +19,8 @@ jobs:
         id: u
         run: |
           set -eu
-          KEY=$(ls [0-9a-f]*.txt 2>/dev/null | head -1 || true)
+          KEYF=$(ls [0-9a-f]*.txt 2>/dev/null | head -1 || true)
+          KEY=${KEYF%.txt}
           echo "key=$KEY" >> "$GITHUB_OUTPUT"
           git diff --name-only HEAD^ HEAD -- '*.html' 'sitemap.xml' > changed.txt || true
           : > urls.txt
@@ -55,6 +56,9 @@ jobs:
                 --arg kl "https://melfedawy.vercel.app/$KEY.txt" \
                 --slurpfile u urls.json \
                 '{host:$host, key:$key, keyLocation:$kl, urlList:$u[0]}' > payload.json
-          curl -sS -X POST "https://api.indexnow.org/indexnow" \
+          CODE=$(curl -sS -X POST "https://api.indexnow.org/indexnow" \
             -H "Content-Type: application/json; charset=utf-8" \
-            --data-binary @payload.json -o /dev/null -w "indexnow HTTP %{http_code}\n"
+            --data-binary @payload.json -o body.txt -w "%{http_code}")
+          echo "indexnow HTTP $CODE"
+          cat body.txt
+          case "$CODE" in 200|202) ;; *) echo "submission rejected"; exit 1 ;; esac
