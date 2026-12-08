@@ -118,8 +118,9 @@
 
   /* ---- runtime structured data (AEO) ---- */
   function mfSchema(id, obj) { var o = document.getElementById(id); if (o) o.remove(); var el = document.createElement('script'); el.type = 'application/ld+json'; el.id = id; el.textContent = JSON.stringify(obj); document.head.appendChild(el); }
+  function postHref(p) { return (p.lang === 'ar' ? root + 'ar/insights/' : root + 'insights/') + p.slug + '.html'; }
   function mfListSchema(posts) {
-    mfSchema('mf-list-schema', { '@context': 'https://schema.org', '@type': 'ItemList', 'name': 'Business articles — Mohamed Elfedawy | مقالات أعمال — محمد الفداوي', 'itemListElement': posts.map(function (p, i) { return { '@type': 'ListItem', 'position': i + 1, 'url': new URL('read.html?slug=' + encodeURIComponent(p.slug), location.href).href, 'name': p.title }; }) });
+    mfSchema('mf-list-schema', { '@context': 'https://schema.org', '@type': 'ItemList', 'name': 'Business articles — Mohamed Elfedawy | مقالات أعمال — محمد الفداوي', 'itemListElement': posts.map(function (p, i) { return { '@type': 'ListItem', 'position': i + 1, 'url': new URL(postHref(p), location.href).href, 'name': p.title }; }) });
   }
   function mfPostSchema(p) {
     mfSchema('mf-post-schema', { '@context': 'https://schema.org', '@type': 'BlogPosting', 'headline': p.title, 'description': p.excerpt || '', 'inLanguage': p.lang === 'ar' ? 'ar' : 'en', 'datePublished': p.date || '', 'image': p.cover ? [new URL(root + p.cover, location.href).href] : [], 'author': { '@type': 'Person', '@id': location.origin + '/#person', 'name': 'Mohamed Elfedawy', 'alternateName': 'محمد الفداوي' }, 'publisher': { '@id': location.origin + '/#site' }, 'mainEntityOfPage': location.href, 'about': ['Feasibility Studies', 'Business Consulting', 'Market Research', 'Business Development', 'Operations Management', 'دراسات الجدوى', 'استشارات الأعمال'] });
@@ -132,7 +133,7 @@
       if (!posts || !posts.length) { if (empty) empty.hidden = false; return; }
       posts = posts.filter(function (p) { return p.status !== 'draft'; }).slice().sort(function (a, b) { return (b.date || '').localeCompare(a.date || ''); });
       grid.innerHTML = posts.map(function (p) {
-        return '<a class="post-card" href="read.html?slug=' + encodeURIComponent(p.slug) + '">' +
+        return '<a class="post-card" href="' + postHref(p) + '">' +
           '<span class="post-thumb"><img loading="lazy" src="' + root + vs(p.cover || 'assets/img/case-feasibility.jpg') + '" alt=""></span>' +
           '<span class="post-body-in"><span class="post-meta">' + fmtDate(p.date, p.lang) +
           ' <i class="lang-badge">' + (p.lang === 'ar' ? 'عربي' : 'EN') + '</i></span>' +
