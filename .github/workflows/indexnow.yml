@@ -1,0 +1,56 @@
+name: indexnow
+on:
+  push:
+    branches: [main]
+    paths:
+      - '**.html'
+      - 'sitemap.xml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  submit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+      - name: collect changed urls
+        id: u
+        run: |
+          set -eu
+          KEY=$(ls [0-9a-f]*.txt 2>/dev/null | head -1 || true)
+          echo "key=$KEY" >> "$GITHUB_OUTPUT"
+          git diff --name-only HEAD^ HEAD -- '*.html' 'sitemap.xml' > changed.txt || true
+          : > urls.txt
+          while read -r f; do
+            case "$f" in
+              admin/*|*/admin/*|diag/*|*/diag/*|google*.html) continue ;;
+            esac
+            [ -f "$f" ] || continue
+            case "$f" in
+              index.html) u="https://melfedawy.vercel.app/" ;;
+              */index.html) u="https://melfedawy.vercel.app/${f%index.html}" ;;
+              *) u="https://melfedawy.vercel.app/$f" ;;
+            esac
+            echo "$u" >> urls.txt
+          done < changed.txt
+          sort -u urls.txt -o urls.txt
+          echo "count=$(wc -l < urls.txt)" >> "$GITHUB_OUTPUT"
+          cat urls.txt
+      - name: submit to indexnow
+        if: steps.u.outputs.count != '0'
+        env:
+          KEY: ${{ steps.u.outputs.key }}
+        run: |
+          set -eu
+          [ -n "$KEY" ] || { echo "no key file"; exit 0; }
+          jq -R -s 'split("\n") | map(select(length > 0))' urls.txt > urls.json
+          jq -n --arg host "melfedawy.vercel.app" \
+                --arg key "$KEY" \
+                --arg kl "https://melfedawy.vercel.app/$KEY.txt" \
+                --slurpfile u urls.json \
+                '{host:$host, key:$key, keyLocation:$kl, urlList:$u[0]}' > payload.json
+          curl -sS -X POST "https://api.indexnow.org/indexnow" \
+            -H "Content-Type: application/json; charset=utf-8" \
+            --data-binary @payload.json -o /dev/null -w "indexnow HTTP %{http_code}\n"
