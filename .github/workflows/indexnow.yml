@@ -35,6 +35,10 @@ jobs:
             esac
             echo "$u" >> urls.txt
           done < changed.txt
+          if [ ! -s urls.txt ]; then
+            echo "no changed html in this push, falling back to the sitemap"
+            python3 -c "import re;print(chr(10).join(re.findall(r'<loc>(.*?)</loc>',open('sitemap.xml').read())))" > urls.txt
+          fi
           sort -u urls.txt -o urls.txt
           echo "count=$(wc -l < urls.txt)" >> "$GITHUB_OUTPUT"
           cat urls.txt
