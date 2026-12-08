@@ -1,6 +1,184 @@
 {
  "redirects": [
   {
+   "source": "/ar/insights/read.html",
+   "has": [
+    {
+     "type": "query",
+     "key": "slug",
+     "value": "akhtr-khsarh-msh-qrar-ghlt-7-as-lh-qbl-ma-tbda-mshrwak"
+    }
+   ],
+   "destination": "/ar/insights/akhtr-khsarh-msh-qrar-ghlt-7-as-lh-qbl-ma-tbda-mshrwak.html",
+   "statusCode": 301
+  },
+  {
+   "source": "/ar/insights/read.html",
+   "has": [
+    {
+     "type": "query",
+     "key": "slug",
+     "value": "almbyaat-waqfh-mtzwdsh-myzanyh-alialan-qbl-ma-tarf-altsryb-f"
+    }
+   ],
+   "destination": "/ar/insights/almbyaat-waqfh-mtzwdsh-myzanyh-alialan-qbl-ma-tarf-altsryb-f.html",
+   "statusCode": 301
+  },
+  {
+   "source": "/ar/insights/read.html",
+   "has": [
+    {
+     "type": "query",
+     "key": "slug",
+     "value": "mta-ttwsa-jghrafy-a-alamat-aljahzyh-alty-yghflha-ashab-almsh"
+    }
+   ],
+   "destination": "/ar/insights/mta-ttwsa-jghrafy-a-alamat-aljahzyh-alty-yghflha-ashab-almsh.html",
+   "statusCode": 301
+  },
+  {
+   "source": "/ar/insights/read.html",
+   "has": [
+    {
+     "type": "query",
+     "key": "slug",
+     "value": "mta-tarf-an-mshrwak-bda-ykbr-asra-mn-qdrth-ala-alidarh"
+    }
+   ],
+   "destination": "/ar/insights/mta-tarf-an-mshrwak-bda-ykbr-asra-mn-qdrth-ala-alidarh.html",
+   "statusCode": 301
+  },
+  {
+   "source": "/ar/insights/read.html",
+   "has": [
+    {
+     "type": "query",
+     "key": "slug",
+     "value": "ai-2026-09-24"
+    }
+   ],
+   "destination": "/ar/insights/gulf-market-entry-differences/",
+   "statusCode": 301
+  },
+  {
+   "source": "/insights/read.html",
+   "has": [
+    {
+     "type": "query",
+     "key": "slug",
+     "value": "sometimes-the-problem-is-not-a-lack-of-sales"
+    }
+   ],
+   "destination": "/insights/sometimes-the-problem-is-not-a-lack-of-sales.html",
+   "statusCode": 301
+  },
+  {
+   "source": "/ar/insights/read.html",
+   "has": [
+    {
+     "type": "query",
+     "key": "slug",
+     "value": "ai-2026-09-28"
+    }
+   ],
+   "destination": "/ar/insights/pricing-ladder-protect-margin/",
+   "statusCode": 301
+  },
+  {
+   "source": "/insights/read.html",
+   "has": [
+    {
+     "type": "query",
+     "key": "slug",
+     "value": "ai-2026-10-04-en"
+    }
+   ],
+   "destination": "/insights/is-your-business-idea-worth-it/",
+   "statusCode": 301
+  },
+  {
+   "source": "/ar/insights/read.html",
+   "has": [
+    {
+     "type": "query",
+     "key": "slug",
+     "value": "ai-2026-10-07"
+    }
+   ],
+   "destination": "/ar/insights/feasibility-vs-business-plan/",
+   "statusCode": 301
+  },
+  {
+   "source": "/insights/read.html",
+   "has": [
+    {
+     "type": "query",
+     "key": "slug",
+     "value": "ai-2026-10-09-en"
+    }
+   ],
+   "destination": "/insights/new-product-pricing-models/",
+   "statusCode": 301
+  },
+  {
+   "source": "/insights/read.html",
+   "has": [
+    {
+     "type": "query",
+     "key": "slug",
+     "value": "ai-2026-10-19-en"
+    }
+   ],
+   "destination": "/insights/break-even-volume/",
+   "statusCode": 301
+  },
+  {
+   "source": "/insights/read.html",
+   "has": [
+    {
+     "type": "query",
+     "key": "slug",
+     "value": "ai-2026-10-21-en"
+    }
+   ],
+   "destination": "/insights/hiring-your-first-employee/",
+   "statusCode": 301
+  },
+  {
+   "source": "/ar/insights/read.html",
+   "has": [
+    {
+     "type": "query",
+     "key": "slug",
+     "value": "ai-2026-10-29"
+    }
+   ],
+   "destination": "/ar/insights/bankable-feasibility-study/",
+   "statusCode": 301
+  },
+  {
+   "source": "/ar/insights/read.html",
+   "has": [
+    {
+     "type": "query",
+     "key": "slug",
+     "value": "ai-2026-12-08"
+    }
+   ],
+   "destination": "/ar/insights/ai-2026-12-08.html",
+   "statusCode": 301
+  },
+  {
+   "source": "/insights/read.html",
+   "destination": "/insights/",
+   "statusCode": 301
+  },
+  {
+   "source": "/ar/insights/read.html",
+   "destination": "/ar/insights/",
+   "statusCode": 301
+  },
+  {
    "source": "/site/:path*",
    "destination": "/:path*",
    "permanent": true
@@ -14,19 +192,39 @@
  "headers": [
   {
    "source": "/diag/(.*)",
-   "headers": [{"key": "X-Robots-Tag", "value": "noindex, nofollow"}]
+   "headers": [
+    {
+     "key": "X-Robots-Tag",
+     "value": "noindex, nofollow"
+    }
+   ]
   },
   {
    "source": "/diag",
-   "headers": [{"key": "X-Robots-Tag", "value": "noindex, nofollow"}]
+   "headers": [
+    {
+     "key": "X-Robots-Tag",
+     "value": "noindex, nofollow"
+    }
+   ]
   },
   {
    "source": "/ar/diag/(.*)",
-   "headers": [{"key": "X-Robots-Tag", "value": "noindex, nofollow"}]
+   "headers": [
+    {
+     "key": "X-Robots-Tag",
+     "value": "noindex, nofollow"
+    }
+   ]
   },
   {
    "source": "/ar/diag",
-   "headers": [{"key": "X-Robots-Tag", "value": "noindex, nofollow"}]
+   "headers": [
+    {
+     "key": "X-Robots-Tag",
+     "value": "noindex, nofollow"
+    }
+   ]
   },
   {
    "source": "/(.*)",
