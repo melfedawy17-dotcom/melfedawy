@@ -15,7 +15,9 @@
 - About & experience / عن محمد وخبراته: https://melfedawy.vercel.app/ , https://melfedawy.vercel.app/ar/
 - Services / الخدمات: https://melfedawy.vercel.app/services/ , https://melfedawy.vercel.app/ar/services/
 - Articles (AR+EN hub) / المقالات: https://melfedawy.vercel.app/insights/ , https://melfedawy.vercel.app/ar/insights/
+- FAQ / الأسئلة الشائعة: https://melfedawy.vercel.app/faq/ , https://melfedawy.vercel.app/ar/faq/
 - Project intake / ناقش مشروعك: https://melfedawy.vercel.app/start/ , https://melfedawy.vercel.app/ar/start/
+- Individual articles / المقالات المفردة: see the ItemList at https://melfedawy.vercel.app/insights/ (each article has its own page)
 - Selected case studies / دراسات حالة مختارة: https://melfedawy.vercel.app/work/ , https://melfedawy.vercel.app/ar/work/
 
 ## Profiles / الحسابات الرسمية
