@@ -637,12 +637,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 <section class="section"><div class="container" style="max-width:760px">
 <button id="dgBtn" class="btn btn-gold">Run full test</button>
 <pre id="dgOut" style="margin-top:18px;background:#111720;border:1px solid rgba(245,247,250,.1);border-radius:14px;padding:18px;color:#F5F7FA;white-space:pre-wrap;line-height:1.9;min-height:120px;font-size:14px"></pre>
-<form id="dgForm" style="margin-top:14px" action="https://api.web3forms.com/submit" method="POST">
-<input type="hidden" name="access_key" value="5ba1d8a0-21c1-483f-89cc-0b59655067b6">
-<input type="hidden" name="_captcha" value="false"><input type="hidden" name="_subject" value="diag-native">
-<input type="hidden" name="test" value="native-floor">
-<button id="dgNative" class="btn btn-ghost" type="submit">اختبار القناة الاضطرارية (انتقال فعلي)</button>
-</form>
+<p>Web3Forms direct-delivery test removed.</p>
 <script>
 (function(){
   var out=document.getElementById('dgOut');
@@ -660,12 +655,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
     tb.click();
     line('4) Submit event fires: '+(fired?'YES':'NO'));
     document.body.removeChild(tf);
-    line('5) Fetch to FormSubmit ajax…');
-    var ctl=new AbortController(); var to=setTimeout(function(){ctl.abort();},15000);
-    fetch('https://api.web3forms.com/submit',{method:'POST',signal:ctl.signal,headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify({access_key:'5ba1d8a0-21c1-483f-89cc-0b59655067b6',name:'diag',email:'diag@example.com',_captcha:'false',subject:'diag-'+Date.now()})})
-      .then(function(r){clearTimeout(to); line('6) HTTP status: '+r.status); return r.text();})
-      .then(function(t){ line('7) Response: '+t.slice(0,200)); line('DONE — screenshot this box.'); })
-      .catch(function(err){ clearTimeout(to); line('6) FETCH FAILED: '+(err && err.message ? err.message : err)); line('DONE — screenshot this box.'); });
+    line('5) Direct delivery test removed; no request was sent.');
   });
 })();
 </script>
@@ -711,8 +701,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
     <button class="btn btn-ghost btn-sm" data-close>Close</button>
   </div>
 </div>
-<script>var FORM_ERR='Automatic sending failed right now — please retry, or use the WhatsApp card above.';
-var FORM_SENDING='Sending…';
+<script>
 /* Mohamed Elfedawy — site behaviour */
 (function () {
   'use strict';
@@ -809,37 +798,7 @@ var FORM_SENDING='Sending…';
     });
   }
 
-  /* contact form: FormSubmit ajax primary, visible status, WA-card fallback note */
-  var form = document.querySelector('.con-form');
-  if (form) {
-    form.addEventListener('submit', function (e) {
-      var onNetlify = /(^|\.)netlify\.app$|netlify\.com$/.test(location.hostname);
-      if (onNetlify) return;
-      e.preventDefault();
-      var d = new FormData(form), o = {};
-      d.forEach(function (v, k) { o[k] = v; });
-      o._subject = 'Website inquiry — ' + (o.name || '');
-      o.access_key = '5ba1d8a0-21c1-483f-89cc-0b59655067b6'; o.subject = o._subject; o.from_name = 'melfedawy.vercel.app';
-      var btn = form.querySelector('button[type=submit]') || form.querySelector('.btn');
-      var note = form.querySelector('.form-note');
-      var orig = btn ? btn.textContent : '';
-      if (btn) { btn.disabled = true; btn.textContent = FORM_SENDING; }
-      var ctl = new AbortController(); var to = setTimeout(function () { ctl.abort(); }, 20000);
-      fetch('https://api.web3forms.com/submit', { method: 'POST', signal: ctl.signal,
-        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' }, body: JSON.stringify(o) })
-        .then(function (r) { clearTimeout(to); if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
-        .then(function (j) { if (j && j.success === false) throw new Error('not delivered');
-          if (note) { note.textContent = form.getAttribute('data-sent-note') || note.textContent; note.style.color = '#7ED39A'; }
-          form.reset();
-        })
-        .catch(function () {
-          clearTimeout(to);
-          if (note) { note.textContent = FORM_ERR; note.style.color = '#ff8f8f'; }
-        })
-        .then(function () { if (btn) { btn.disabled = false; btn.textContent = orig; } });
-    });
-  }
-})();
+  })();
 
 
 /* v18: direct-connect contact icons (numbers never rendered as text) */
