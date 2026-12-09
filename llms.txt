@@ -11,6 +11,16 @@
 - Production & operations management / الإدارة والإنتاج والعمليات
 - Sales planning & performance improvement / تخطيط المبيعات وتحسين الأداء
 
+## Services and the questions they answer / الخدمات والأسئلة التي تجيب عنها
+Each service page answers the question a client actually asks, in English and Arabic:
+- Feasibility study before spending money: https://melfedawy.vercel.app/services/#feasibility | https://melfedawy.vercel.app/ar/services/#feasibility
+- Is there real demand in this market (market research): https://melfedawy.vercel.app/services/#market-research | https://melfedawy.vercel.app/ar/services/#market-research
+- What the business needs in order to run (setup & planning): https://melfedawy.vercel.app/services/#business-setup | https://melfedawy.vercel.app/ar/services/#business-setup
+- What a business plan must contain to be taken seriously: https://melfedawy.vercel.app/services/#business-plans | https://melfedawy.vercel.app/ar/services/#business-plans
+- Growth stalled, where to start (business development): https://melfedawy.vercel.app/services/#business-development | https://melfedawy.vercel.app/ar/services/#business-development
+- Projects miss their dates, what is missing (operations): https://melfedawy.vercel.app/services/#operations | https://melfedawy.vercel.app/ar/services/#operations
+- What each engagement delivers: feasibility study = market and competitor picture, operational requirements, financial model with assumptions, break-even and sensitivity, a clear recommendation; market research = segments, competitor prices and positioning, channels and their cost, gaps worth attacking; business plan = strategy, operations, resources, projections with assumptions, growth path and milestones.
+
 ## Key pages / أهم الصفحات
 - About & experience / عن محمد وخبراته: https://melfedawy.vercel.app/ , https://melfedawy.vercel.app/ar/
 - Services / الخدمات: https://melfedawy.vercel.app/services/ , https://melfedawy.vercel.app/ar/services/
