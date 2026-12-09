@@ -345,5 +345,14 @@
   "status": "published",
   "cover": "assets/img/covers/cover-ai-2026-12-09.svg",
   "url": "/ar/insights/ai-2026-12-09.html"
+ },
+ {
+  "slug": "ai-2026-12-09-en",
+  "title": "لماذا تتوقف المبيعات بعد أول 6 أشهر؟ تشخيص عملي",
+  "excerpt": "A practical diagnosis of why emerging ventures face a sudden sales plateau after the first six months, and how executives can build sustainable commercial systems.",
+  "date": "2026-12-09",
+  "lang": "en",
+  "status": "draft",
+  "cover": "assets/img/covers/c07.webp"
  }
 ]
