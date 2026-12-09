@@ -707,7 +707,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 (function(){var f=document.getElementById('magForm');if(!f)return;f.onsubmit=function(e){e.preventDefault();if(!f.reportValidity())return false;
  var g=function(id){var el=document.getElementById(id);return el?el.value.trim():'';};
  var wa=g('iCode')+' '+g('iWa');
- var msg='📋 طلب مراجعة — ورقة الأسئلة الخمسة\nالاسم: '+g('iName')+'\nواتساب: '+wa+'\nالبريد: '+(g('iMail')||'—')+'\nالمجال: '+g('iField')+'\nالمرحلة: '+g('iStage')+'\nالقرار المطلوب: '+g('iNeed')+'\nالسوق المستهدف: '+(g('iMkt')||'—')+'\nوصف المشروع: '+(g('iDesc')||'—');
+ var msg='طلب مراجعة — ورقة الأسئلة الخمسة\nالاسم: '+g('iName')+'\nواتساب: '+wa+'\nالبريد: '+(g('iMail')||'—')+'\nالمجال: '+g('iField')+'\nالمرحلة: '+g('iStage')+'\nالقرار المطلوب: '+g('iNeed')+'\nالسوق المستهدف: '+(g('iMkt')||'—')+'\nوصف المشروع: '+(g('iDesc')||'—');
  var waHref='https://wa.me/96897084191?text='+encodeURIComponent(msg);
  var done=document.getElementById('magDone'); if(done)done.hidden=false;
  var err=document.getElementById('magErr'); if(err)err.textContent='لم يتم إرسال البيانات بعد. راجع الرسالة الجاهزة في واتساب واضغط إرسال لإيصالها.';
