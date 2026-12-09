@@ -699,34 +699,21 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 <button class="btn" type="submit" style="grid-column:1/-1">Send me the sheet & project summary</button>
 </form>
 <div id="magDone" hidden style="margin-top:6px">
-<p style="color:#8fd18f;margin:0 0 10px">✅ Delivered! Download your sheet: <a href="/assets/led/decision-5-questions.pdf" download style="color:#F3BD36">decision-5-questions.pdf</a> — your project summary is on its way for review.</p>
+<p style="color:#8fd18f;margin:0 0 10px">Your request is not sent yet. Download the worksheet: <a href="/assets/led/decision-5-questions.pdf" download style="color:#F3BD36">decision-5-questions.pdf</a> — your project summary is on its way for review.</p>
 <a id="magWa" class="btn" target="_blank" rel="noopener" href="#">📲 Continue on WhatsApp: send your summary now</a>
 <p class="section-note" style="margin:10px 0 0">After answering on paper: photograph the sheet and send it on WhatsApp for a free first review — or bring it to your diagnosis session.</p>
 </div></div></div></section>
 <script>
-(function(){var f=document.getElementById('magForm');if(!f)return;f.onsubmit=function(e){e.preventDefault();
+(function(){var f=document.getElementById('magForm');if(!f)return;f.onsubmit=function(e){e.preventDefault();if(!f.reportValidity())return false;
  var g=function(id){var el=document.getElementById(id);return el?el.value.trim():'';};
  var wa=g('iCode')+' '+g('iWa');
- var msg='📋 New lead — Five Questions sheet\nName: '+g('iName')+'\nWhatsApp: '+wa+'\nEmail: '+(g('iMail')||'—')+'\nField: '+g('iField')+'\nStage: '+g('iStage')+'\nDecision needed: '+g('iNeed')+'\nTarget market: '+(g('iMkt')||'—')+'\nProject description: '+(g('iDesc')||'—');
+ var msg='📋 Review request — Five Questions sheet\nName: '+g('iName')+'\nWhatsApp: '+wa+'\nEmail: '+(g('iMail')||'—')+'\nField: '+g('iField')+'\nStage: '+g('iStage')+'\nDecision needed: '+g('iNeed')+'\nTarget market: '+(g('iMkt')||'—')+'\nProject description: '+(g('iDesc')||'—');
  var waHref='https://wa.me/96897084191?text='+encodeURIComponent(msg);
- var btn=f.querySelector('button[type=submit]');var btnTxt=btn?btn.textContent:'';
- if(btn){btn.disabled=true;btn.textContent='Sending…';}
- fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify({access_key:'5ba1d8a0-21c1-483f-89cc-0b59655067b6',message:msg,subject:'New lead — Five Questions sheet'})})
-   .then(function(r){return r.text().then(function(txt){var j={};try{j=JSON.parse(txt);}catch(err){}
-     if(!r.ok||String(j.success)==='false')throw new Error('send failed');return j;});})
-   .then(function(){fin();})
-   .catch(function(){fail();});
- function fin(){f.hidden=true;f.style.display="none";var e=document.getElementById('magErr');if(e)e.hidden=true;var d=document.getElementById('magDone');d.hidden=false;
-   document.getElementById('magWa').href=waHref;}
- function fail(){if(btn){btn.disabled=false;btn.textContent=btnTxt;}
-   var e=document.getElementById('magErr');
-   if(!e){e=document.createElement('div');e.id='magErr';e.setAttribute('role','alert');f.parentNode.insertBefore(e,f.nextSibling);}
-   e.hidden=false;e.innerHTML='';
-   var p=document.createElement('p');p.style.cssText='color:#ff8f8f;margin:10px 0 8px;font-size:14px';p.textContent='Automatic sending failed — your details were not sent. Retry, or send the same summary on WhatsApp.';
-   var a=document.createElement('a');a.className='btn';a.target='_blank';a.rel='noopener';a.href=waHref;a.textContent='📲 Send my summary on WhatsApp';
-   e.appendChild(p);e.appendChild(a);}
-  };
-})();
+ var done=document.getElementById('magDone'); if(done)done.hidden=false;
+ var err=document.getElementById('magErr'); if(err)err.textContent='Your details are not sent yet. Review the prepared WhatsApp message and press Send to deliver it.';
+ var link=document.getElementById('magWa'); if(link){link.href=waHref;link.textContent='📲 Open prepared WhatsApp message'};
+ window.location.assign(waHref); return false;
+};})();;
 </script>
 <section id="markets" class="section section-alt"><div class="container"><p class="label" data-reveal>Service Reach</p><h2 data-reveal>Remote consulting across the Gulf, the Middle East and North Africa</h2><p class="section-note" data-reveal>A client does not buy a sector — they buy a decision. These five decisions are what I sell, in any sector.</p><div class="mk-grid" data-reveal><a class="mk-card" href="./start/"><span class="flag">🧭</span><h3>Feasibility Before Spending</h3><span class="mk-tag">Entry decision</span><p>Should I enter this venture or not? A documented study answering with numbers: market, technical, operational, financial.</p><span class="mk-link">Discuss your decision <span class="ar">&#8594;</span></span></a><a class="mk-card" href="./services/"><span class="flag">🔎</span><h3>Market & Competitor Research</h3><span class="mk-tag">Demand decision</span><p>Who pays today, what competitors promise, and the complaint gap that becomes your opening.</p><span class="mk-link">View service <span class="ar">&#8594;</span></span></a><a class="mk-card" href="./services/"><span class="flag">📘</span><h3>Bankable Business Plans</h3><span class="mk-tag">Capital decision</span><p>Financial and operational structures ready to face a bank or a partner — not decorative documents.</p><span class="mk-link">View service <span class="ar">&#8594;</span></span></a><a class="mk-card" href="./work/revenue-market-expansion/"><span class="flag">📈</span><h3>Expansion & New Market Entry</h3><span class="mk-tag">Growth decision</span><p>Geographic expansion and new channels built on readiness data, not enthusiasm.</p><span class="mk-link">Selected model <span class="ar">&#8594;</span></span></a><a class="mk-card" href="./start/" style="border:1px dashed #F3BD36"><span class="flag">🤝</span><h3>Your Field Not Listed?</h3><span class="mk-tag">Open door</span><p>Decision method does not change with sector: the same questions that protect a factory protect a clinic, an academy or an app. Discuss your project and I will honestly tell you if I add value.</p><span class="mk-link">Discuss your project <span class="ar">&#8594;</span></span></a></div><p class="section-note" data-reveal style="margin-top:18px">Selected execution models: food & natural-products manufacturing, hospitality & small ventures, Gulf trade, and online education services — in the case studies below.</p></div></section>
 <section id="work" class="section section-alt">
@@ -803,9 +790,8 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
         <a class="con-card" href="mailto:m.elfedawy17@gmail.com"><span class="con-ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></span><span class="con-k">Email</span><span class="con-v">Send an email directly</span></a>
       </div>
     </div>
-    <form class="con-form" name="contact" method="POST" action="https://api.web3forms.com/submit" data-netlify="true" netlify-honeypot="bot-field" data-fallback-email="m.elfedawy17@gmail.com" data-sent-note="Thank you — your message was sent. I will get back to you shortly." data-reveal>
+    <form class="con-form" name="contact" method="POST" action="#" data-reveal>
       <input type="hidden" name="form-name" value="contact">
-      <input type="hidden" name="access_key" value="5ba1d8a0-21c1-483f-89cc-0b59655067b6">
       <p class="hidden-field"><label>Do not fill: <input name="bot-field"></label></p>
       <h3>Send an inquiry</h3>
       <div class="row2">
@@ -963,34 +949,19 @@ var FORM_SENDING='Sending…';
     });
   }
 
-  /* contact form: FormSubmit ajax primary, visible status, WA-card fallback note */
+  /* Contact handoff: user reviews and sends the prepared WhatsApp message. */
   var form = document.querySelector('.con-form');
   if (form) {
     form.addEventListener('submit', function (e) {
-      var onNetlify = /(^|\.)netlify\.app$|netlify\.com$/.test(location.hostname);
-      if (onNetlify) return;
       e.preventDefault();
-      var d = new FormData(form), o = {};
-      d.forEach(function (v, k) { o[k] = v; });
-      o._subject = 'Website inquiry — ' + (o.name || '');
-      o.access_key = '5ba1d8a0-21c1-483f-89cc-0b59655067b6'; o.subject = o._subject; o.from_name = 'melfedawy.vercel.app';
-      var btn = form.querySelector('button[type=submit]') || form.querySelector('.btn');
+      if (!form.reportValidity()) return;
+      var d = new FormData(form), lines = ['New message from the website form'];
+      var labels = {name:'Name',email:'Email',phone:'Phone',company:'Company',subject:'Subject',message:'Message'};
+      d.forEach(function (v,k) { if (k.charAt(0)==='_' || !String(v).trim()) return; lines.push((labels[k] || k)+': '+String(v).trim()); });
+      var url = 'https://wa.me/96897084191?text=' + encodeURIComponent(lines.join('\n'));
       var note = form.querySelector('.form-note');
-      var orig = btn ? btn.textContent : '';
-      if (btn) { btn.disabled = true; btn.textContent = FORM_SENDING; }
-      var ctl = new AbortController(); var to = setTimeout(function () { ctl.abort(); }, 20000);
-      fetch('https://api.web3forms.com/submit', { method: 'POST', signal: ctl.signal,
-        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' }, body: JSON.stringify(o) })
-        .then(function (r) { clearTimeout(to); if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
-        .then(function (j) { if (j && j.success === false) throw new Error('not delivered');
-          if (note) { note.textContent = form.getAttribute('data-sent-note') || note.textContent; note.style.color = '#7ED39A'; }
-          form.reset();
-        })
-        .catch(function () {
-          clearTimeout(to);
-          if (note) { note.textContent = FORM_ERR; note.style.color = '#ff8f8f'; }
-        })
-        .then(function () { if (btn) { btn.disabled = false; btn.textContent = orig; } });
+      if (note) { note.textContent='Opening WhatsApp with your message. It will only be delivered after you press Send in WhatsApp.'; note.style.color='#7ED39A'; }
+      window.location.assign(url);
     });
   }
 })();
