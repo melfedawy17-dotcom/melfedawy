@@ -634,9 +634,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 <main id="main">
 <section class="page-hero"><div class="container"><p class="label">ابدأ مشروعك</p><h1>احجز مكالمة تعريفية</h1><p class="lead">قبل أن نتحدث، يمكنك مشاركة بعض التفاصيل عن مشروعك. هذه المعلومات تساعدني على فهم وضعك وإجراء بحث أولي مناسب قبل التواصل معك.</p><p class="iq-meta"><span>2–3 دقائق فقط.</span><span>الاستبيان اختياري — يمكنك أيضاً التواصل مباشرة.</span></p></div></section>
 <section class="section"><div class="container intake-wrap">
-<form id="intakeForm" novalidate action="https://api.web3forms.com/submit" method="POST" onsubmit="return (window.__iqSubmit ? window.__iqSubmit(event) : true);">
-<input type="hidden" name="access_key" value="5ba1d8a0-21c1-483f-89cc-0b59655067b6">
-<input type="hidden" name="subject" value="New Project Inquiry (direct post)">
+<form id="intakeForm" novalidate action="#" method="POST" onsubmit="return (window.__iqSubmit ? window.__iqSubmit(event) : false);">
 <fieldset class="iq" data-cond-on="2,3"><legend>01 — ما طبيعة المشروع؟</legend><label class="opt"><input type="radio" name="nature" value="فكرة جديدة" required><span>فكرة جديدة</span></label><label class="opt"><input type="radio" name="nature" value="مشروع قائم" required><span>مشروع قائم</span></label><label class="opt"><input type="radio" name="nature" value="توسع أو دخول سوق جديد" required><span>توسع أو دخول سوق جديد</span></label><label class="opt"><input type="radio" name="nature" value="منتج أو خدمة جديدة" required><span>منتج أو خدمة جديدة</span></label><label class="opt"><input type="radio" name="nature" value="تحسين عمليات أو مبيعات" required><span>تحسين عمليات أو مبيعات</span></label><label class="opt"><input type="radio" name="nature" value="أخرى" required><span>أخرى</span></label></fieldset>
 <fieldset class="iq"><legend>02 — ماذا تحتاج؟ (اختيار متعدد)</legend><label class="opt"><input type="checkbox" name="needs" value="دراسة جدوى"><span>دراسة جدوى</span></label><label class="opt"><input type="checkbox" name="needs" value="بحث سوق"><span>بحث سوق</span></label><label class="opt"><input type="checkbox" name="needs" value="تحليل منافسين"><span>تحليل منافسين</span></label><label class="opt"><input type="checkbox" name="needs" value="خطة عمل"><span>خطة عمل</span></label><label class="opt"><input type="checkbox" name="needs" value="استراتيجية نمو"><span>استراتيجية نمو</span></label><label class="opt"><input type="checkbox" name="needs" value="تحسين عمليات"><span>تحسين عمليات</span></label><label class="opt"><input type="checkbox" name="needs" value="إطلاق منتج أو خدمة"><span>إطلاق منتج أو خدمة</span></label><label class="opt"><input type="checkbox" name="needs" value="قرار استثماري"><span>قرار استثماري</span></label><label class="opt"><input type="checkbox" name="needs" value="أحتاج توجيهاً"><span>أحتاج توجيهاً</span></label></fieldset>
 <fieldset class="iq"><legend>03 — في أي مرحلة يوجد المشروع؟</legend><label class="opt"><input type="radio" name="stage" value="مجرد فكرة" required><span>مجرد فكرة</span></label><label class="opt"><input type="radio" name="stage" value="جاهز للبدء" required><span>جاهز للبدء</span></label><label class="opt"><input type="radio" name="stage" value="يعمل — النمو بطيء أو متوقف" required><span>يعمل — النمو بطيء أو متوقف</span></label><label class="opt"><input type="radio" name="stage" value="يعمل — أريد التوسع" required><span>يعمل — أريد التوسع</span></label></fieldset>
@@ -662,16 +660,12 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 <fieldset class="iq"><label class="iq-consent"><input type="checkbox" name="consent" required> <span>أوافق على استخدام المعلومات التي أقدمها لفهم احتياجات مشروعي والتواصل معي بخصوص طلب الاستشارة. <a href="../privacy/" target="_blank">سياسة الخصوصية</a></span></label></fieldset>
 <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
 <div class="iq-actions"><button type="submit" class="btn btn-gold" data-label="إرسال معلومات المشروع" data-sending="جارٍ الإرسال…">إرسال معلومات المشروع</button><span class="iq-err" id="iqErr" hidden>تعذّر الإرسال — أعد المحاولة، أو تواصل مباشرة من صفحة التواصل.</span></div>
-<div class="iq-rec" id="iqWatch" hidden style="border-color:rgba(243,189,54,.5);background:rgba(243,189,54,.07)"><p>سكربت الصفحة لم يكتمل تحميله على جهازك — فُعّل الوضع الاضطراري: الضغط على إرسال سينقلك مباشرة إلى خدمة البريد لإرسال رسالتك.</p></div>
-<div class="iq-rec" id="iqAct" hidden style="border-color:rgba(243,189,54,.5);background:rgba(243,189,54,.07)"><p>خدمة البريد لم تُفعَّل بعد: رابط التفعيل أُرسل إلى بريد المستشار ولم يُنقر بعد. حتى يتم النقر عليه، استخدم قناة بديلة بالأسفل — رسالتك ستصل بالتأكيد.</p></div>
-<div class="iq-rec" id="iqRec" hidden><p>تعذّر الإرسال التلقائي الآن. رسالتك جاهزة — اختر قناة بديلة بضغطة واحدة:</p><p class="iq-rec-btns"><a id="recWa" class="btn btn-gold" href="#" target="_blank" rel="noopener">إرسال عبر واتساب</a> <a id="recMail" class="btn btn-ghost" href="#">إرسال عبر البريد</a></p></div>
+<div class="iq-rec" id="iqWatch" hidden style="border-color:rgba(243,189,54,.5);background:rgba(243,189,54,.07)"><p>تعذّر تشغيل النموذج تلقائيًا. يمكنك فتح واتساب وإرسال بياناتك يدويًا عبر زر واتساب بالأسفل.</p></div>
+<div class="iq-rec" id="iqRec" hidden><p>لم يتم إرسال الطلب بعد. افتح الرسالة الجاهزة في واتساب أو البريد، ثم اضغط إرسال بنفسك:</p><p class="iq-rec-btns"><a id="recWa" class="btn btn-gold" href="#" target="_blank" rel="noopener">فتح واتساب بالرسالة الجاهزة</a> <a id="recMail" class="btn btn-ghost" href="#">فتح البريد بالرسالة الجاهزة</a></p></div>
 <p class="iq-ver">إصدار الصفحة: 20260923a</p>
 </form>
-<div class="iq-ok" id="iqOk" hidden><h2>تم استلام معلومات مشروعك بنجاح.</h2><p>سأراجع المعلومات الأساسية قبل التواصل معك، وقد أحتاج إلى بعض التفاصيل الإضافية لفهم المشروع بشكل أفضل.</p><p class="sum-cta"><a class="btn btn-ghost" href="../">العودة للرئيسية</a></p></div>
 <script>
 (function(){
-  var FS='https://api.web3forms.com/submit'; var W3KEY='5ba1d8a0-21c1-483f-89cc-0b59655067b6';
-  var CB_KEY=''; /* CallMeBot apikey — paste here after one-time WhatsApp activation */
   var WA_NUM='96897084191';
   var form=document.getElementById('intakeForm');
   function condOn(fs){var on=(fs.getAttribute('data-cond-on')||'').split(','),rs=fs.querySelectorAll('input'),n=0;for(var i=0;i<rs.length;i++){if(rs[i].type!=='radio')continue;n++;if(rs[i].checked)return on.indexOf(String(n))!==-1;}return false;}
@@ -684,29 +678,22 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
   function summary(o){return String.fromCodePoint(0x1F514)+' New Project Inquiry\n'+(o.name||'')+' / '+(o.country||'')+'\nProject: '+(o.nature||'')+'\nNeed: '+(o.needs||'')+'\nStage: '+(o.stage||'')+(o.age?'\nAge: '+o.age:'')+(o.team?'\nTeam: '+o.team:'')+(o.sales?'\nSales: '+o.sales:'')+(o.budget?'\nBudget: '+o.budget:'')+'\nTimeline: '+(o.timeline||'')+(o.story?'\nAbout: '+String(o.story).slice(0,200):'')+(o.msg?'\nNotes: '+String(o.msg).slice(0,300):'')+'\nEmail: '+(o.email||'');}
   var ORIG='';
   function sending(on){var b=form.querySelector('button[type=submit]');if(!b)return;if(on){ORIG=b.getAttribute('data-label')||b.textContent;b.disabled=true;b.textContent=b.getAttribute('data-sending')||ORIG;}else{b.disabled=false;b.textContent=ORIG;}}
-  function okDone(o){sending(false);if(CB_KEY){new Image().src='https://api.callmebot.com/whatsapp.php?phone=%2B'+WA_NUM+'&text='+encodeURIComponent(summary(o))+'&apikey='+CB_KEY;}form.hidden=true;document.getElementById('iqOk').hidden=false;if(window.scrollTo)window.scrollTo({top:0,behavior:'smooth'});}
-  function recDone(o,activation){sending(false);form.target='';if(activation){document.getElementById('iqAct').hidden=false;}else{document.getElementById('iqErr').hidden=false;}var rec=document.getElementById('iqRec');rec.hidden=false;document.getElementById('recWa').href='https://wa.me/'+WA_NUM+'?text='+encodeURIComponent(summary(o));var body=summary(o)+'\n\n'+Object.keys(o).filter(function(k){return k.charAt(0)!=='_';}).map(function(k){return k+': '+o[k];}).join('\n');document.getElementById('recMail').href='mailto:m.elfedawy17@gmail.com?subject='+encodeURIComponent(o._subject)+'&body='+encodeURIComponent(body);if(rec.scrollIntoView)rec.scrollIntoView({behavior:'smooth',block:'center'});}
-  function iframeSend(o){var ifr=document.createElement('iframe');ifr.name='iqFrame';ifr.style.cssText='position:absolute;width:0;height:0;border:0;left:-9999px';document.body.appendChild(ifr);form.target='iqFrame';var done=false;var t=setTimeout(function(){if(done)return;done=true;recDone(o,false);},25000);ifr.onload=function(){if(done)return;try{var u=String(ifr.contentWindow.location.href);if(u==='about:blank'||u===''){return;}}catch(_e){}done=true;clearTimeout(t);okDone(o);};form.submit();}
+  function recDone(o,activation){sending(false);form.target='';var rec=document.getElementById('iqRec');rec.hidden=false;var body=summary(o)+'\n\n'+Object.keys(o).filter(function(k){return k.charAt(0)!=='_';}).map(function(k){return k+': '+o[k];}).join('\n');document.getElementById('recWa').href='https://wa.me/'+WA_NUM+'?text='+encodeURIComponent(body);document.getElementById('recMail').href='mailto:m.elfedawy17@gmail.com?subject='+encodeURIComponent(o._subject||'استفسار من نموذج الموقع')+'&body='+encodeURIComponent(body);if(rec.scrollIntoView)rec.scrollIntoView({behavior:'smooth',block:'center'});}
+  function buildMessage(o){var labels={name:'الاسم',email:'البريد الإلكتروني',whatsapp:'رقم واتساب للتواصل',country:'الدولة',city:'المدينة',company:'الشركة',website:'الموقع الإلكتروني',instagram:'إنستغرام',linkedin:'لينكدإن',nature:'طبيعة المشروع',needs:'الخدمات المطلوبة',stage:'مرحلة المشروع',age:'عمر المشروع',team:'حجم الفريق',sales:'المبيعات',markets:'الأسواق المستهدفة',problem:'التحدي الرئيسي',goal:'الهدف',timeline:'الإطار الزمني',story:'نبذة عن المشروع',tried:'ما الذي جُرّب حتى الآن',compete:'المنافسون',resources:'الموارد المتاحة',free_note:'ملاحظات إضافية',magic_question:'السؤال الأهم'};var lines=['طلب جديد من نموذج الموقع'];Object.keys(o).forEach(function(k){if(k==='access_key'||k==='subject'||k==='consent'||k==='_honey'||k.charAt(0)==='_')return;var v=String(o[k]||'').trim();if(v)lines.push((labels[k]||k)+': '+v);});return lines.join('\n');}
   window.__iqSubmit=function(e){
     e.preventDefault();
     if(stageFs){setCond(condOn(stageFs));}
     if(!form.reportValidity()){var bad=form.querySelector(':invalid');if(bad){if(bad.scrollIntoView)bad.scrollIntoView({block:'center',behavior:'smooth'});bad.focus();}return false;}
     var o=collect(); if(!o.consent)return false;
-    o._subject='New Project Inquiry — '+(o.name||'')+' ('+(o.country||'')+')';
-    o.access_key=W3KEY; o.subject=o._subject; o.from_name='melfedawy.vercel.app';
+    o._subject='طلب مشروع جديد — '+(o.name||'')+' ('+(o.country||'')+')';
+    var body=buildMessage(o);
+    var waUrl='https://wa.me/'+WA_NUM+'?text='+encodeURIComponent(body);
     sending(true);
-    var fd=new FormData();Object.keys(o).forEach(function(k){fd.append(k,o[k]);});
-    var ctl=new AbortController(); var to=setTimeout(function(){ctl.abort();},8000);
-    fetch(FS,{method:'POST',signal:ctl.signal,headers:{'Accept':'application/json'},body:fd})
-      .then(function(r){clearTimeout(to); if(!r.ok)throw new Error('HTTP '+r.status); return r.json();})
-      .then(function(j){
-        if(j && (j.success===false || j.success==='false')) throw new Error(j.message || 'not delivered');
-        okDone(o);
-      })
-      .catch(function(err){
-        clearTimeout(to);
-        iframeSend(o);
-      });
+    var note=document.getElementById('iqErr');note.hidden=false;note.textContent='جارٍ فتح واتساب بالرسالة الجاهزة. لن يصل الطلب إلا بعد الضغط على إرسال داخل واتساب.';
+    document.getElementById('iqRec').hidden=false;
+    document.getElementById('recWa').href=waUrl;
+    document.getElementById('recMail').href='mailto:m.elfedawy17@gmail.com?subject='+encodeURIComponent(o._subject)+'&body='+encodeURIComponent(body);
+    window.location.assign(waUrl);
     return false;
   };
 })();
@@ -716,7 +703,7 @@ setTimeout(function(){
   if(!window.__iqSubmit){
     var b=document.getElementById('iqWatch');
     if(b){b.hidden=false;}
-    window.__iqSubmit=function(){return true;};
+    window.__iqSubmit=function(){return false;};
   }
 },1200);
 </script>
@@ -860,34 +847,17 @@ var FORM_SENDING='جارٍ الإرسال…';
     });
   }
 
-  /* contact form: FormSubmit ajax primary, visible status, WA-card fallback note */
-  var form = document.querySelector('.con-form');
-  if (form) {
-    form.addEventListener('submit', function (e) {
-      var onNetlify = /(^|\.)netlify\.app$|netlify\.com$/.test(location.hostname);
-      if (onNetlify) return;
-      e.preventDefault();
-      var d = new FormData(form), o = {};
-      d.forEach(function (v, k) { o[k] = v; });
-      o._subject = 'Website inquiry — ' + (o.name || '');
-      o.access_key = '5ba1d8a0-21c1-483f-89cc-0b59655067b6'; o.subject = o._subject; o.from_name = 'melfedawy.vercel.app';
-      var btn = form.querySelector('button[type=submit]') || form.querySelector('.btn');
-      var note = form.querySelector('.form-note');
-      var orig = btn ? btn.textContent : '';
-      if (btn) { btn.disabled = true; btn.textContent = FORM_SENDING; }
-      var ctl = new AbortController(); var to = setTimeout(function () { ctl.abort(); }, 20000);
-      fetch('https://api.web3forms.com/submit', { method: 'POST', signal: ctl.signal,
-        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' }, body: JSON.stringify(o) })
-        .then(function (r) { clearTimeout(to); if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
-        .then(function (j) { if (j && j.success === false) throw new Error('not delivered');
-          if (note) { note.textContent = form.getAttribute('data-sent-note') || note.textContent; note.style.color = '#7ED39A'; }
-          form.reset();
-        })
-        .catch(function () {
-          clearTimeout(to);
-          if (note) { note.textContent = FORM_ERR; note.style.color = '#ff8f8f'; }
-        })
-        .then(function () { if (btn) { btn.disabled = false; btn.textContent = orig; } });
+  /* Contact handoff: user reviews and sends the prepared WhatsApp message. */
+  var contactForm = document.querySelector('.con-form');
+  if (contactForm) {
+    contactForm.addEventListener('submit', function (e) {
+      e.preventDefault(); if (!contactForm.reportValidity()) return;
+      var d = new FormData(contactForm), lines = ['رسالة جديدة من نموذج الموقع'];
+      var labels = {name:'الاسم',email:'البريد الإلكتروني',phone:'رقم الهاتف',company:'الشركة',business:'المشروع',ptype:'نوع المشروع',need:'الاحتياج',message:'الرسالة'};
+      d.forEach(function(v,k){if(k.charAt(0)==='_'||!String(v).trim())return;lines.push((labels[k]||k)+': '+String(v).trim());});
+      var url='https://wa.me/96897084191?text='+encodeURIComponent(lines.join('\n'));
+      var note=contactForm.querySelector('.form-note'); if(note)note.textContent='جارٍ فتح واتساب بالرسالة الجاهزة. لن تصل إلا بعد الضغط على إرسال داخل واتساب.';
+      window.location.assign(url);
     });
   }
 })();
