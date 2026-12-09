@@ -699,34 +699,21 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 <button class="btn" type="submit" style="grid-column:1/-1">أرسل لي الورقة وملخص المشروع</button>
 </form>
 <div id="magDone" hidden style="margin-top:6px">
-<p style="color:#8fd18f;margin:0 0 10px">✅ وصلت! حمّل ورقتك الآن: <a href="/assets/led/decision-5-questions.pdf" download style="color:#F3BD36">decision-5-questions.pdf</a> — وملخص مشروعك في طريقي للمراجعة.</p>
+<p style="color:#8fd18f;margin:0 0 10px">لم يتم إرسال الطلب بعد. حمّل الورقة: <a href="/assets/led/decision-5-questions.pdf" download style="color:#F3BD36">decision-5-questions.pdf</a> — وملخص مشروعك في طريقي للمراجعة.</p>
 <a id="magWa" class="btn" target="_blank" rel="noopener" href="#">📲 أكمل على واتساب: أرسل ملخصك الآن</a>
 <p class="section-note" style="margin:10px 0 0">بعد الإجابة ورقيًا: صوّر الورقة وأرسل الصورة على واتساب لتحصل على مراجعة أولى مجانية — أو احضرها في جلسة التشخيص.</p>
 </div></div></div></section>
 <script>
-(function(){var f=document.getElementById('magForm');if(!f)return;f.onsubmit=function(e){e.preventDefault();
+(function(){var f=document.getElementById('magForm');if(!f)return;f.onsubmit=function(e){e.preventDefault();if(!f.reportValidity())return false;
  var g=function(id){var el=document.getElementById(id);return el?el.value.trim():'';};
  var wa=g('iCode')+' '+g('iWa');
- var msg='📋 ليد جديد — ورقة الأسئلة الخمسة\nالاسم: '+g('iName')+'\nواتساب: '+wa+'\nالبريد: '+(g('iMail')||'—')+'\nالمجال: '+g('iField')+'\nالمرحلة: '+g('iStage')+'\nالقرار المطلوب: '+g('iNeed')+'\nالسوق المستهدف: '+(g('iMkt')||'—')+'\nوصف المشروع: '+(g('iDesc')||'—');
+ var msg='📋 طلب مراجعة — ورقة الأسئلة الخمسة\nالاسم: '+g('iName')+'\nواتساب: '+wa+'\nالبريد: '+(g('iMail')||'—')+'\nالمجال: '+g('iField')+'\nالمرحلة: '+g('iStage')+'\nالقرار المطلوب: '+g('iNeed')+'\nالسوق المستهدف: '+(g('iMkt')||'—')+'\nوصف المشروع: '+(g('iDesc')||'—');
  var waHref='https://wa.me/96897084191?text='+encodeURIComponent(msg);
- var btn=f.querySelector('button[type=submit]');var btnTxt=btn?btn.textContent:'';
- if(btn){btn.disabled=true;btn.textContent='جارٍ الإرسال…';}
- fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify({access_key:'5ba1d8a0-21c1-483f-89cc-0b59655067b6',message:msg,subject:'ليد جديد — ورقة الأسئلة الخمسة'})})
-   .then(function(r){return r.text().then(function(txt){var j={};try{j=JSON.parse(txt);}catch(err){}
-     if(!r.ok||String(j.success)==='false')throw new Error('send failed');return j;});})
-   .then(function(){fin();})
-   .catch(function(){fail();});
- function fin(){f.hidden=true;f.style.display="none";var e=document.getElementById('magErr');if(e)e.hidden=true;var d=document.getElementById('magDone');d.hidden=false;
-   document.getElementById('magWa').href=waHref;}
- function fail(){if(btn){btn.disabled=false;btn.textContent=btnTxt;}
-   var e=document.getElementById('magErr');
-   if(!e){e=document.createElement('div');e.id='magErr';e.setAttribute('role','alert');f.parentNode.insertBefore(e,f.nextSibling);}
-   e.hidden=false;e.innerHTML='';
-   var p=document.createElement('p');p.style.cssText='color:#ff8f8f;margin:10px 0 8px;font-size:14px';p.textContent='فشل الإرسال التلقائي — لم تُرسل بياناتك. أعد المحاولة أو أرسل نفس الملخص عبر واتساب.';
-   var a=document.createElement('a');a.className='btn';a.target='_blank';a.rel='noopener';a.href=waHref;a.textContent='📲 أرسل ملخصي عبر واتساب';
-   e.appendChild(p);e.appendChild(a);}
-  };
-})();
+ var done=document.getElementById('magDone'); if(done)done.hidden=false;
+ var err=document.getElementById('magErr'); if(err)err.textContent='لم يتم إرسال البيانات بعد. راجع الرسالة الجاهزة في واتساب واضغط إرسال لإيصالها.';
+ var link=document.getElementById('magWa'); if(link){link.href=waHref;link.textContent='📲 فتح واتساب بالملخص الجاهز'};
+ window.location.assign(waHref); return false;
+};})();;
 </script>
 <section id="markets" class="section section-alt"><div class="container"><p class="label" data-reveal>نطاق الخدمة</p><h2 data-reveal>استشارات عن بُعد عبر الخليج والشرق الأوسط وشمال أفريقيا</h2><p class="section-note" data-reveal>العميل لا يشتري قطاعًا — يشتري قرارًا. هذه القرارات الخمسة هي ما أبيع، بأي قطاع كان.</p><div class="mk-grid" data-reveal><a class="mk-card" href="./start/"><span class="flag">🧭</span><h3>جدوى قبل الإنفاق</h3><span class="mk-tag">قرار الدخول</span><p>هل أدخل هذا المشروع أم لا؟ دراسة موثقة تجيب بالأرقام: سوق، تقنية، تشغيل، مالية.</p><span class="mk-link">ناقش قرارك <span class="ar">&#8594;</span></span></a><a class="mk-card" href="./services/"><span class="flag">🔎</span><h3>بحث سوق ومنافسون</h3><span class="mk-tag">قرار الطلب</span><p>من يدفع اليوم، وماذا يعد المنافسون، وأين الفجوة في شكاوى العملاء التي تصبح فرصتك.</p><span class="mk-link">عرض الخدمة <span class="ar">&#8594;</span></span></a><a class="mk-card" href="./services/"><span class="flag">📘</span><h3>خطط أعمال قابلة للتمويل</h3><span class="mk-tag">قرار المال</span><p>هياكل مالية وتشغيلية جاهزة لعرضها على بنك أو شريك — لا مستندات تزيين.</p><span class="mk-link">عرض الخدمة <span class="ar">&#8594;</span></span></a><a class="mk-card" href="./work/revenue-market-expansion/"><span class="flag">📈</span><h3>توسع ودخول أسواق جديدة</h3><span class="mk-tag">قرار النمو</span><p>توسع جغرافي وقنوات جديدة مبنية على بيانات جاهزية لا على حماس.</p><span class="mk-link">نموذج مختار <span class="ar">&#8594;</span></span></a><a class="mk-card" href="./start/" style="border:1px dashed #F3BD36"><span class="flag"></span><h3>مجالك غير مدرج؟</h3><span class="mk-tag">الباب مفتوح</span><p>منهج القرار لا يتغير بتغير القطاع: نفس الأسئلة التي تحمي مصنعًا تحمي عيادة أو أكاديمية أو تطبيقًا. احجز مكالمة تعريفية وسأقول لك بصدق هل أضيف لك قيمة.</p><span class="mk-link">احجز مكالمة تعريفية <span class="ar">&#8594;</span></span></a></div><p class="section-note" data-reveal style="margin-top:18px">نماذج مختارة من التنفيذ: تصنيع الأغذية والمنتجات الطبيعية، الضيافة والمنشآت الصغيرة، التجارة الخليجية، والخدمات التعليمية عبر الإنترنت — في دراسات الحالة أدناه.</p></div></section>
 <section id="work" class="section section-alt">
@@ -803,9 +790,8 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
         <a class="con-card" href="mailto:m.elfedawy17@gmail.com"><span class="con-ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></span><span class="con-k">بريد إلكتروني</span><span class="con-v">أرسل بريدًا مباشرة</span></a>
       </div>
     </div>
-    <form class="con-form" name="contact" method="POST" action="https://api.web3forms.com/submit" data-netlify="true" netlify-honeypot="bot-field" data-fallback-email="m.elfedawy17@gmail.com" data-sent-note="شكرًا لك — تم إرسال رسالتك. سأعود إليك قريبًا." data-reveal>
+    <form class="con-form" name="contact" method="POST" action="#" data-reveal>
       <input type="hidden" name="form-name" value="contact">
-      <input type="hidden" name="access_key" value="5ba1d8a0-21c1-483f-89cc-0b59655067b6">
       <p class="hidden-field"><label>Do not fill: <input name="bot-field"></label></p>
       <h3>أرسل استفسارك</h3>
       <div class="row2">
@@ -865,7 +851,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
     <button class="btn btn-ghost btn-sm" data-close>إغلاق</button>
   </div>
 </div>
-<script>var FORM_ERR='تعذّر الإرسال التلقائي الآن — أعد المحاولة، أو تواصل مباشرة عبر بطاقة واتساب بالأعلى.';
+<script>var FORM_ERR='لم يتم إرسال الطلب تلقائيًا. استخدم زر واتساب بالأسفل وأرسل الرسالة يدويًا.';
 var FORM_SENDING='جارٍ الإرسال…';
 /* Mohamed Elfedawy — site behaviour */
 (function () {
@@ -963,34 +949,19 @@ var FORM_SENDING='جارٍ الإرسال…';
     });
   }
 
-  /* contact form: FormSubmit ajax primary, visible status, WA-card fallback note */
+  /* Contact handoff: user reviews and sends the prepared WhatsApp message. */
   var form = document.querySelector('.con-form');
   if (form) {
     form.addEventListener('submit', function (e) {
-      var onNetlify = /(^|\.)netlify\.app$|netlify\.com$/.test(location.hostname);
-      if (onNetlify) return;
       e.preventDefault();
-      var d = new FormData(form), o = {};
-      d.forEach(function (v, k) { o[k] = v; });
-      o._subject = 'Website inquiry — ' + (o.name || '');
-      o.access_key = '5ba1d8a0-21c1-483f-89cc-0b59655067b6'; o.subject = o._subject; o.from_name = 'melfedawy.vercel.app';
-      var btn = form.querySelector('button[type=submit]') || form.querySelector('.btn');
+      if (!form.reportValidity()) return;
+      var d = new FormData(form), lines = ['رسالة جديدة من نموذج الموقع'];
+      var labels = {name:'الاسم',email:'البريد الإلكتروني',phone:'رقم الهاتف',company:'الشركة',subject:'الموضوع',message:'الرسالة'};
+      d.forEach(function (v,k) { if (k.charAt(0)==='_' || !String(v).trim()) return; lines.push((labels[k] || k)+': '+String(v).trim()); });
+      var url = 'https://wa.me/96897084191?text=' + encodeURIComponent(lines.join('\n'));
       var note = form.querySelector('.form-note');
-      var orig = btn ? btn.textContent : '';
-      if (btn) { btn.disabled = true; btn.textContent = FORM_SENDING; }
-      var ctl = new AbortController(); var to = setTimeout(function () { ctl.abort(); }, 20000);
-      fetch('https://api.web3forms.com/submit', { method: 'POST', signal: ctl.signal,
-        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' }, body: JSON.stringify(o) })
-        .then(function (r) { clearTimeout(to); if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
-        .then(function (j) { if (j && j.success === false) throw new Error('not delivered');
-          if (note) { note.textContent = form.getAttribute('data-sent-note') || note.textContent; note.style.color = '#7ED39A'; }
-          form.reset();
-        })
-        .catch(function () {
-          clearTimeout(to);
-          if (note) { note.textContent = FORM_ERR; note.style.color = '#ff8f8f'; }
-        })
-        .then(function () { if (btn) { btn.disabled = false; btn.textContent = orig; } });
+      if (note) { note.textContent='جارٍ فتح واتساب بالرسالة الجاهزة. لن تصل رسالتك إلا بعد الضغط على إرسال داخل واتساب.'; note.style.color='#7ED39A'; }
+      window.location.assign(url);
     });
   }
 })();
