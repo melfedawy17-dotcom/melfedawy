@@ -1,6 +1,46 @@
 {
  "redirects": [
   {
+   "source": "/insights/ai-2026-10-04-en.html",
+   "destination": "/insights/is-your-business-idea-worth-it/",
+   "statusCode": 301
+  },
+  {
+   "source": "/insights/ai-2026-10-09-en.html",
+   "destination": "/insights/new-product-pricing-models/",
+   "statusCode": 301
+  },
+  {
+   "source": "/insights/ai-2026-10-19-en.html",
+   "destination": "/insights/break-even-volume/",
+   "statusCode": 301
+  },
+  {
+   "source": "/insights/ai-2026-10-21-en.html",
+   "destination": "/insights/hiring-your-first-employee/",
+   "statusCode": 301
+  },
+  {
+   "source": "/ar/insights/ai-2026-09-24.html",
+   "destination": "/ar/insights/gulf-market-entry-differences/",
+   "statusCode": 301
+  },
+  {
+   "source": "/ar/insights/ai-2026-09-28.html",
+   "destination": "/ar/insights/pricing-ladder-protect-margin/",
+   "statusCode": 301
+  },
+  {
+   "source": "/ar/insights/ai-2026-10-07.html",
+   "destination": "/ar/insights/feasibility-vs-business-plan/",
+   "statusCode": 301
+  },
+  {
+   "source": "/ar/insights/ai-2026-10-29.html",
+   "destination": "/ar/insights/bankable-feasibility-study/",
+   "statusCode": 301
+  },
+  {
    "source": "/ar/insights/read.html",
    "has": [
     {
