@@ -2,10 +2,10 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1280" height="672" viewBox="0 0 1280 672" role="img" aria-label="نقطة التعادل: 500 وحدة في الشهر">
   <rect width="1280" height="672" fill="#F7F0E1"/>
   <rect x="0" y="0" width="1280" height="18" fill="#F2C230"/>
-  <rect x="0" y="612" width="1280" height="60" fill="#F2C230"/>
-  <text x="1200" y="120" text-anchor="end" font-family="'Noto Kufi Arabic','Noto Sans Arabic','Segoe UI',Tahoma,Arial,sans-serif" font-size="34" font-weight="700" fill="#8A7B5C">قبل ما تصرف · نقطة التعادل</text>
-  <text x="1200" y="330" text-anchor="end" font-family="'Noto Kufi Arabic','Noto Sans Arabic','Segoe UI',Tahoma,Arial,sans-serif" font-size="150" font-weight="900" fill="#141414">500 وحدة</text>
-  <text x="1200" y="440" text-anchor="end" font-family="'Noto Kufi Arabic','Noto Sans Arabic','Segoe UI',Tahoma,Arial,sans-serif" font-size="52" font-weight="700" fill="#141414">في الشهر قبل أول ربح</text>
-  <text x="1200" y="560" text-anchor="end" font-family="'Noto Kufi Arabic','Noto Sans Arabic','Segoe UI',Tahoma,Arial,sans-serif" font-size="42" font-weight="500" fill="#3A3A3A">سعر 200 − تكلفة متغيرة 120 = هامش 80</text>
-  <text x="120" y="655" text-anchor="start" font-family="Georgia,serif" font-size="30" font-weight="700" fill="#141414">melfedawy.vercel.app</text>
+  <rect x="0" y="616" width="1280" height="56" fill="#F2C230"/>
+  <text x="640" y="118" text-anchor="middle" font-family="'Noto Kufi Arabic','Noto Sans Arabic',Tahoma,Arial,sans-serif" font-size="32" font-weight="700" fill="#8A7B5C">قبل ما تصرف · نقطة التعادل</text>
+  <text x="640" y="322" text-anchor="middle" font-family="'Noto Kufi Arabic','Noto Sans Arabic',Tahoma,Arial,sans-serif" font-size="132" font-weight="900" fill="#141414">500 وحدة</text>
+  <text x="640" y="420" text-anchor="middle" font-family="'Noto Kufi Arabic','Noto Sans Arabic',Tahoma,Arial,sans-serif" font-size="46" font-weight="700" fill="#141414">في الشهر قبل أول ربح</text>
+  <text x="640" y="545" text-anchor="middle" font-family="'Noto Kufi Arabic','Noto Sans Arabic',Tahoma,Arial,sans-serif" font-size="38" font-weight="500" fill="#3A3A3A">سعر 200 − تكلفة متغيرة 120 = هامش 80</text>
+  <text x="1210" y="652" text-anchor="end" font-family="Georgia,serif" font-size="26" font-weight="700" fill="#141414">melfedawy.vercel.app</text>
 </svg>
