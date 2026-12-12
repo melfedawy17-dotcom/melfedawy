@@ -348,7 +348,7 @@
  },
  {
   "slug": "ai-2026-12-09-en",
-  "title": "لماذا تتوقف المبيعات بعد أول 6 أشهر؟ تشخيص عملي",
+  "title": "Why Sales Stall After Six Months: A Practical Diagnosis",
   "excerpt": "A practical diagnosis of why emerging ventures face a sudden sales plateau after the first six months, and how executives can build sustainable commercial systems.",
   "date": "2026-12-09",
   "lang": "en",
@@ -357,16 +357,16 @@
  },
  {
   "slug": "ai-2026-12-10",
-  "title": "من فكرة إلى خطة: خارطة طريق الـ 90 يومًا الأولى",
-  "excerpt": "دليل عملي وتنفيذي يوضح كيفية تحويل فكرة عملك إلى خطة تشغيلية واضحة خلال الأشهر الثلاثة الأولى، بعيدًا عن الارتجال وهدر الموارد.",
+  "title": "نسبة تغطية خدمة الدين: الرقم الذي يحدد كم يستطيع مشروعك أن يقترض",
+  "excerpt": "البنك لا ينظر إلى الربح وحده، بل إلى النقد المتاح لسداد الأقساط. حساب نسبة تغطية خدمة الدين بمثال رقمي، وأين تخطئ فيه، وكيف ترفعها قبل التقديم.",
   "date": "2026-12-10",
   "lang": "ar",
-  "status": "draft",
-  "cover": "assets/img/covers/c08.webp"
+  "status": "published",
+  "cover": "assets/img/covers/cover-ai-2026-12-10.svg"
  },
  {
   "slug": "ai-2026-12-10-en",
-  "title": "من فكرة إلى خطة: خارطة طريق الـ 90 يومًا الأولى",
+  "title": "From Idea to Plan: A 90-Day Roadmap",
   "excerpt": "Transforming a business concept into an operational enterprise requires systematic execution. Discover a structured 90-day framework designed to build clarity, operational governance, and sustainable commercial traction.",
   "date": "2026-12-10",
   "lang": "en",
