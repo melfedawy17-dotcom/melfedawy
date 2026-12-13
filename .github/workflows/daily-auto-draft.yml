@@ -102,15 +102,26 @@ jobs:
               cover='assets/img/case-feasibility.jpg'
           status='published' if os.environ.get('AUTO_PUBLISH','').lower()=='true' else 'draft'
           model=pick_model(); made=[]
+          def load_posts():
+              idxj=api('content/posts.json')
+              return json.loads(base64.b64decode(idxj['content']).decode()) if idxj else []
+          def unique_slug(base,posts):
+              taken={str(x.get('slug','')) for x in posts}
+              if base not in taken: return base
+              cand=base+'-expansion'; n=2
+              while cand in taken:
+                  cand=base+'-expansion-'+str(n); n+=1
+              return cand
           for ln in langs:
               try: art=gen(ln,model)
               except Exception as e:
                   print('gen fail',ln,e); continue
-              slug=slug0 if ln=='ar' else slug0+'-en'
+              posts=load_posts()
+              base=slug0 if ln=='ar' else slug0+'-en'
+              slug=unique_slug(base,posts)
               put('content/posts/'+slug+'.md',art.get('body',''),'ai article: '+slug)
-              idxj=api('content/posts.json')
-              posts=json.loads(base64.b64decode(idxj['content']).decode()) if idxj else []
-              posts=[x for x in posts if x.get('slug')!=slug]
+              posts=load_posts()
+              posts=[x for x in posts if not (x.get('slug')==slug and x.get('status')!='published')]
               posts.append({'slug':slug,'title':art.get('title',topic),'excerpt':art.get('excerpt',''),'date':datetime.date.today().isoformat(),'lang':ln,'status':status,'cover':cover})
               put('content/posts.json',json.dumps(posts,ensure_ascii=False,indent=1),'ai index: '+slug)
               made.append((ln,art.get('title',topic)))
