@@ -385,6 +385,16 @@
  },
  {
   "slug": "ai-2026-12-12",
+  "title": "نقطة التعادل: كم وحدة لازم تبيعها قبل ما يبدأ مشروعك يكسب؟",
+  "excerpt": "التعادل مش رقم في دراسة الجدوى بس، ده الرقم اللي بيقولك إمتى بتبدأ تكسب فعلًا. حساب بهامش المساهمة، وثلاثة أخطاء بتخلي الرقم غلط، وأربع طرق تنزّل بيهم التعادل.",
+  "date": "2026-12-12",
+  "lang": "ar",
+  "status": "published",
+  "cover": "assets/img/covers/cover-ai-2026-12-12.svg",
+  "url": "/ar/insights/ai-2026-12-12.html"
+ },
+ {
+  "slug": "ai-2026-12-12-expansion",
   "title": "متى تتوسع جغرافيًا؟ علامات الجاهزية التي يغفلها أصحاب المشاريع",
   "excerpt": "دليل عملي لمساعدتك في معرفة التوقيت السليم لفتح فرع جديد، مع حسبة مالية واضحة تقدر تطبقها على أرقام مشروعك.",
   "date": "2026-12-12",
@@ -393,7 +403,7 @@
   "cover": "assets/img/covers/c10.webp"
  },
  {
-  "slug": "ai-2026-12-12-en",
+  "slug": "ai-2026-12-12-expansion-en",
   "title": "متى تتوسع جغرافيًا؟ علامات الجاهزية التي يغفلها أصحاب المشاريع",
   "excerpt": "Opening an additional location tests organizational systems rather than market appetite alone. This guide details operational readiness indicators and provides a cash buffer calculation framework for founders.",
   "date": "2026-12-12",
