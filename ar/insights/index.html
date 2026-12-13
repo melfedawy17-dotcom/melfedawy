@@ -712,6 +712,16 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
  ]
 }
 </script>
+<!-- analytics: Vercel Web Analytics + Umami (cookie-less, no personal data) -->
+<script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments);};</script>
+<script defer src="/_vercel/insights/script.js"></script>
+<script defer src="https://cloud.umami.is/script.js" data-website-id="d4317929-d64f-4fb7-9ebf-38e26e4ae36c" data-domains="melfedawy.vercel.app"></script>
+<script>(function(){function t(n){try{if(window.umami)window.umami.track(n,{page:location.pathname});}catch(e){}}
+document.addEventListener('click',function(e){var el=e.target;if(!el||!el.closest)return;
+var a=el.closest('a[href*="wa.me"],a[href*="api.whatsapp.com"],a[href*="whatsapp.com"],[data-wa]');
+if(a)t('whatsapp-click');},true);
+document.addEventListener('submit',function(e){var f=e.target;
+if(f&&f.classList&&f.classList.contains('con-form'))t('whatsapp-form');},true);})();</script>
 </head>
 <body data-root="../../">
 <a class="skip" href="#main">تخطَّ إلى المحتوى</a>
