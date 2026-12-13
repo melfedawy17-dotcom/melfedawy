@@ -1,0 +1,67 @@
+name: analytics-snippet
+# Keeps the cookie-less analytics snippet (Vercel Web Analytics + Umami) on every page.
+# Idempotent: only pages missing the snippet are changed. Runs daily after the article job.
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '30 6 * * *'
+permissions:
+  contents: write
+concurrency:
+  group: analytics-snippet
+  cancel-in-progress: false
+jobs:
+  inject:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Ensure snippet on every page
+        run: |
+          python3 - <<'PY'
+          import pathlib, sys
+
+          MARK = 'data-website-id="d4317929-d64f-4fb7-9ebf-38e26e4ae36c"'
+          BLOCK = '''<!-- analytics: Vercel Web Analytics + Umami (cookie-less, no personal data) -->
+          <script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments);};</script>
+          <script defer src="/_vercel/insights/script.js"></script>
+          <script defer src="https://cloud.umami.is/script.js" data-website-id="d4317929-d64f-4fb7-9ebf-38e26e4ae36c" data-domains="melfedawy.vercel.app"></script>
+          <script>(function(){function t(n){try{if(window.umami)window.umami.track(n,{page:location.pathname});}catch(e){}}
+          document.addEventListener('click',function(e){var el=e.target;if(!el||!el.closest)return;
+          var a=el.closest('a[href*="wa.me"],a[href*="api.whatsapp.com"],a[href*="whatsapp.com"],[data-wa]');
+          if(a)t('whatsapp-click');},true);
+          document.addEventListener('submit',function(e){var f=e.target;
+          if(f&&f.classList&&f.classList.contains('con-form'))t('whatsapp-form');},true);})();</script>
+          '''
+
+          SKIP_PREFIX = ('admin/', 'diag/', 'ar/diag/')
+
+          def main(root):
+              changed = []
+              for p in sorted(pathlib.Path(root).rglob('*.html')):
+                  rel = p.relative_to(root).as_posix()
+                  if rel.startswith('.git/') or rel.startswith(SKIP_PREFIX):
+                      continue
+                  t = p.read_text(encoding='utf-8')
+                  if MARK in t:
+                      continue
+                  i = t.lower().rfind('</head>')
+                  if i < 0:
+                      print('skip (no </head>):', rel)
+                      continue
+                  p.write_text(t[:i] + BLOCK + t[i:], encoding='utf-8')
+                  changed.append(rel)
+              print('updated %d files' % len(changed))
+              for c in changed:
+                  print('  ', c)
+
+          if __name__ == '__main__':
+              main(sys.argv[1] if len(sys.argv) > 1 else '.')
+          PY
+      - name: Commit if changed
+        run: |
+          if git diff --quiet; then echo "no changes"; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "analytics: add cookie-less tracking snippet to pages missing it"
+          git push
