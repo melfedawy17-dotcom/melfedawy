@@ -429,5 +429,14 @@
   "lang": "ar",
   "status": "draft",
   "cover": "assets/img/covers/c11.webp"
+ },
+ {
+  "slug": "ai-2026-12-13-en",
+  "title": "بحث السوق بالمقابلات: كيف تسأل العميل سؤالًا لا يضلك",
+  "excerpt": "Customer discovery interviews fail when founders ask speculative questions. Learn how to track past commercial behavior and calculate your discovery variance before committing capital.",
+  "date": "2026-12-13",
+  "lang": "en",
+  "status": "draft",
+  "cover": "assets/img/covers/c11.webp"
  }
 ]
