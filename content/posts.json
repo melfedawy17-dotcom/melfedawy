@@ -457,5 +457,14 @@
   "lang": "ar",
   "status": "draft",
   "cover": "assets/img/covers/c12.webp"
+ },
+ {
+  "slug": "ai-2026-12-14-en",
+  "title": "الفرق بين الربح والكاش: قصة كل مشروع متعثر",
+  "excerpt": "An educational examination of why on-paper profitability often masks severe cash shortages, complete with a practical calculation you can replicate.",
+  "date": "2026-12-14",
+  "lang": "en",
+  "status": "draft",
+  "cover": "assets/img/covers/c12.webp"
  }
 ]
