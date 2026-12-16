@@ -494,5 +494,15 @@
   "lang": "en",
   "status": "draft",
   "cover": "assets/img/covers/c14.webp"
+ },
+ {
+  "slug": "ai-2026-12-16-cash-cycle",
+  "title": "دورة التحويل النقدي: كام يوم فلوسك بتلف قبل ما ترجع لك؟",
+  "excerpt": "دورة التحويل النقدي = أيام التحصيل + أيام المخزون ناقص أيام السداد. مثال رقمي على تاجر قطع غيار، وثلاث حركات بتنزل الدورة من ٦٠ يوم لـ٢٠، وإزاي تقيسها كل شهر.",
+  "date": "2026-12-16",
+  "lang": "ar",
+  "status": "published",
+  "cover": "assets/img/covers/cover-ai-2026-12-16-cash-cycle.svg",
+  "url": "/ar/insights/ai-2026-12-16-cash-cycle.html"
  }
 ]
