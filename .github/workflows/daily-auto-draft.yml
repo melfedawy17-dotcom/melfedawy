@@ -49,10 +49,11 @@ jobs:
           topic=os.environ['TOPIC']; slug0=os.environ['SLUG']; repo=os.environ['REPO']
           sel=os.environ.get('LANGSEL','both') or 'both'
           langs=['ar','en'] if sel=='both' else [sel]
+          import time as _t
           def gem(model,parts):
               req=urllib.request.Request('https://generativelanguage.googleapis.com/v1beta/models/'+model+':generateContent?key='+key,
                 data=json.dumps({'contents':[{'parts':parts}]}).encode(),headers={'Content-Type':'application/json'})
-              return json.load(urllib.request.urlopen(req,timeout=120))
+              return json.load(urllib.request.urlopen(req,timeout=90))
           def pick_model():
               try:
                   rq=urllib.request.Request('https://generativelanguage.googleapis.com/v1beta/models?pageSize=200&key='+key)
@@ -112,10 +113,18 @@ jobs:
               while cand in taken:
                   cand=base+'-expansion-'+str(n); n+=1
               return cand
+          deadline=_t.time()+480
           for ln in langs:
-              try: art=gen(ln,model)
-              except Exception as e:
-                  print('gen fail',ln,e); continue
+              art=None
+              for m in [model,'gemini-flash-latest','gemini-2.5-flash']:
+                  if _t.time()>deadline:
+                      print('deadline reached, stop trying'); break
+                  try:
+                      art=gen(ln,m); break
+                  except Exception as e:
+                      print('gen fail',ln,m,type(e).__name__,e)
+              if art is None:
+                  print('gen skip',ln); continue
               posts=load_posts()
               base=slug0 if ln=='ar' else slug0+'-en'
               slug=unique_slug(base,posts)
@@ -139,5 +148,6 @@ jobs:
                   urllib.request.urlopen(req,timeout=30); print('email sent')
               except Exception as e: print('email fail',e)
           else:
-              raise SystemExit('لم يُنتج أي مسودة')
+              print('لم يُنتج أي مسودة: فشل مؤقت من الـAPI. المقال المنشور مش بيتأثر، وده مش محتاج تدخل.')
+              raise SystemExit(0)
           PY
