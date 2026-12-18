@@ -514,5 +514,15 @@
   "status": "published",
   "cover": "assets/img/covers/cover-ai-2026-12-17.svg",
   "url": "/ar/insights/ai-2026-12-17.html"
+ },
+ {
+  "slug": "ai-2026-12-18",
+  "title": "إمتى تطلب بضاعة: الرقم اللي بيمنع النقص والزحمة في نفس الوقت",
+  "excerpt": "نقطة الطلب = متوسط البيع اليومي × مدة التوريد، ومعاها مخزون أمان للتأخير. مثال رقمي، وغلطة الطلب البدري، وإزاي تقيس مدة التوريد الحقيقية.",
+  "date": "2026-12-18",
+  "lang": "ar",
+  "status": "published",
+  "cover": "assets/img/covers/cover-ai-2026-12-18.svg",
+  "url": "/ar/insights/ai-2026-12-18.html"
  }
 ]
