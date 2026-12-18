@@ -113,10 +113,22 @@ jobs:
               while cand in taken:
                   cand=base+'-expansion-'+str(n); n+=1
               return cand
+          def model_candidates():
+              cands=[model]
+              try:
+                  rq=urllib.request.Request('https://generativelanguage.googleapis.com/v1beta/models?pageSize=200&key='+key)
+                  ms=json.load(urllib.request.urlopen(rq,timeout=60)).get('models',[])
+                  names=[m['name'].replace('models/','') for m in ms]
+                  names=[n for n in names if ('flash' in n or 'pro' in n) and not any(x in n for x in ['image','audio','video','tts','embedding','think'])]
+                  for n in names:
+                      if n not in cands: cands.append(n)
+              except Exception as e:
+                  print('candidates fail',e)
+              return cands[:4]
           deadline=_t.time()+480
           for ln in langs:
               art=None
-              for m in [model,'gemini-flash-latest','gemini-2.5-flash']:
+              for m in model_candidates():
                   if _t.time()>deadline:
                       print('deadline reached, stop trying'); break
                   try:
