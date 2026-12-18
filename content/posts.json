@@ -524,5 +524,14 @@
   "status": "published",
   "cover": "assets/img/covers/cover-ai-2026-12-18.svg",
   "url": "/ar/insights/ai-2026-12-18.html"
+ },
+ {
+  "slug": "ai-2026-12-18-en",
+  "title": "نقطة التعادل: كم وحدة تبيع قبل أن تربح؟",
+  "excerpt": "نقطة التعادل: كم وحدة تبيع قبل أن تربح؟",
+  "date": "2026-12-18",
+  "lang": "en",
+  "status": "draft",
+  "cover": "assets/img/covers/c16.webp"
  }
 ]
