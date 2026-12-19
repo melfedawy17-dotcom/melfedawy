@@ -543,5 +543,14 @@
   "status": "published",
   "cover": "assets/img/covers/cover-ai-2026-12-19.svg",
   "url": "/ar/insights/ai-2026-12-19.html"
+ },
+ {
+  "slug": "ai-2026-12-19-expansion",
+  "title": "التفاوض مع الموردين: 5 روافع تكلفة صفرية",
+  "excerpt": "التفاوض مع الموردين: 5 روافع تكلفة صفرية",
+  "date": "2026-12-19",
+  "lang": "ar",
+  "status": "draft",
+  "cover": "assets/img/covers/c01.webp"
  }
 ]
