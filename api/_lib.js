@@ -51,6 +51,145 @@ function esc(v) {
     .replace(/"/g, '&quot;');
 }
 
+/* ---------- admin key ---------- */
+
+function adminOk(req) {
+  const expected = process.env.ADMIN_KEY || '';
+  const got = String(req.headers['x-admin-key'] || '');
+  if (!expected || !got) return false;
+  const a = Buffer.from(expected);
+  const b = Buffer.from(got);
+  if (a.length !== b.length) return false;
+  return crypto.timingSafeEqual(a, b);
+}
+
+/* ---------- client sessions ---------- */
+
+const COOKIE = 'mf_client';
+const SESSION_DAYS = 30;
+
+function secret() {
+  return process.env.SESSION_SECRET || '';
+}
+
+function sign(payload) {
+  return crypto.createHmac('sha256', secret()).update(payload).digest('base64url');
+}
+
+function makeSession(clientId) {
+  const exp = Date.now() + SESSION_DAYS * 24 * 3600 * 1000;
+  const payload = clientId + '.' + exp;
+  return payload + '.' + sign(payload);
+}
+
+function readSession(req) {
+  const raw = req.headers.cookie || '';
+  const parts = raw.split(';');
+  for (const p of parts) {
+    const i = p.indexOf('=');
+    if (i === -1) continue;
+    if (p.slice(0, i).trim() !== COOKIE) continue;
+    const val = decodeURIComponent(p.slice(i + 1).trim());
+    const seg = val.split('.');
+    if (seg.length !== 3) return null;
+    const payload = seg[0] + '.' + seg[1];
+    if (sign(payload) !== seg[2]) return null;
+    if (Number(seg[1]) < Date.now()) return null;
+    return { clientId: Number(seg[0]) };
+  }
+  return null;
+}
+
+function cookieHeader(value, maxAgeSec) {
+  const bits = [
+    COOKIE + '=' + value,
+    'Path=/',
+    'HttpOnly',
+    'Secure',
+    'SameSite=Lax',
+    'Max-Age=' + maxAgeSec
+  ];
+  return bits.join('; ');
+}
+
+/* ---------- object storage ---------- */
+
+const MAX_FILE = 25 * 1024 * 1024;
+
+const ALLOWED = {
+  'application/pdf': ['pdf'],
+  'application/vnd.openxmlformats-officedocument.wordprocessingml.document': ['docx'],
+  'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet': ['xlsx'],
+  'image/jpeg': ['jpg', 'jpeg'],
+  'image/png': ['png'],
+  'image/webp': ['webp'],
+  'image/heic': ['heic'],
+  'image/heif': ['heif']
+};
+
+function extOf(name) {
+  const m = String(name || '').toLowerCase().match(/\.([a-z0-9]{1,6})$/);
+  return m ? m[1] : '';
+}
+
+function checkUpload(name, mime, size) {
+  const ext = extOf(name);
+  const byMime = ALLOWED[String(mime || '').toLowerCase()];
+  if (!byMime) return { ok: false, error: 'type' };
+  if (byMime.indexOf(ext) === -1) {
+    const okExt = Object.keys(ALLOWED).some(function (k) { return ALLOWED[k].indexOf(ext) !== -1; });
+    if (!okExt) return { ok: false, error: 'type' };
+  }
+  const n = Number(size || 0);
+  if (!n || n > MAX_FILE) return { ok: false, error: 'size' };
+  return { ok: true, ext: ext };
+}
+
+function s3() {
+  const { S3Client } = require('@aws-sdk/client-s3');
+  return new S3Client({
+    region: process.env.AWS_REGION || 'eu-central-1',
+    endpoint: process.env.AWS_ENDPOINT_URL_S3,
+    forcePathStyle: true,
+    credentials: {
+      accessKeyId: process.env.AWS_ACCESS_KEY_ID,
+      secretAccessKey: process.env.AWS_SECRET_ACCESS_KEY
+    }
+  });
+}
+
+async function presignPut(key, mime) {
+  const { PutObjectCommand } = require('@aws-sdk/client-s3');
+  const { getSignedUrl } = require('@aws-sdk/s3-request-presigner');
+  return getSignedUrl(
+    s3(),
+    new PutObjectCommand({ Bucket: process.env.S3_BUCKET, Key: key, ContentType: mime }),
+    { expiresIn: 600 }
+  );
+}
+
+async function presignGet(key) {
+  const { GetObjectCommand } = require('@aws-sdk/client-s3');
+  const { getSignedUrl } = require('@aws-sdk/s3-request-presigner');
+  return getSignedUrl(
+    s3(),
+    new GetObjectCommand({ Bucket: process.env.S3_BUCKET, Key: key }),
+    { expiresIn: 300 }
+  );
+}
+
+async function headObject(key) {
+  const { HeadObjectCommand } = require('@aws-sdk/client-s3');
+  return s3().send(new HeadObjectCommand({ Bucket: process.env.S3_BUCKET, Key: key }));
+}
+
+async function deleteObject(key) {
+  const { DeleteObjectCommand } = require('@aws-sdk/client-s3');
+  return s3().send(new DeleteObjectCommand({ Bucket: process.env.S3_BUCKET, Key: key }));
+}
+
+/* ---------- mail ---------- */
+
 const LABELS = {
   name: 'الاسم',
   email: 'الإيميل',
@@ -90,9 +229,13 @@ function fieldRows(fields) {
     .join('');
 }
 
+function mailConfigured() {
+  return !!(process.env.BREVO_API_KEY && process.env.MAIL_TO && process.env.MAIL_FROM);
+}
+
 async function sendMail(opts) {
   const key = process.env.BREVO_API_KEY;
-  const to = process.env.MAIL_TO;
+  const to = opts.to || process.env.MAIL_TO;
   const from = process.env.MAIL_FROM;
   if (!key || !to || !from) {
     return { ok: false, skipped: 'mail-not-configured' };
@@ -108,11 +251,7 @@ async function sendMail(opts) {
   try {
     const r = await fetch('https://api.brevo.com/v3/smtp/email', {
       method: 'POST',
-      headers: {
-        'api-key': key,
-        'content-type': 'application/json',
-        accept: 'application/json'
-      },
+      headers: { 'api-key': key, 'content-type': 'application/json', accept: 'application/json' },
       body: JSON.stringify(payload)
     });
     const body = await r.text();
@@ -122,4 +261,8 @@ async function sendMail(opts) {
   }
 }
 
-module.exports = { sql, str, isEmail, hashIp, clientIp, esc, fieldRows, sendMail, LABELS };
+module.exports = {
+  sql, str, isEmail, hashIp, clientIp, esc, fieldRows, sendMail, LABELS, mailConfigured,
+  adminOk, readSession, makeSession, cookieHeader, COOKIE,
+  MAX_FILE, ALLOWED, checkUpload, extOf, presignPut, presignGet, headObject, deleteObject
+};

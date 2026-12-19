@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>صفحات العملاء — محمد الفداوي</title>
+<style>
+:root{--bg:#090C11;--panel:#111720;--panel2:#0d131b;--line:rgba(255,255,255,.09);--text:#F5F7FA;--muted:#A9B2BF;--gold:#F3BD36;--r:14px}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--text);font:15px/1.7 'Segoe UI',Tahoma,Arial,sans-serif;padding:24px}
+a{color:var(--gold)}
+.wrap{max-width:1100px;margin:0 auto}
+h1{font-size:22px;margin-bottom:4px}
+.sub{color:var(--muted);font-size:13px;margin-bottom:18px}
+input,select,textarea{width:100%;background:var(--panel2);border:1px solid var(--line);color:var(--text);border-radius:10px;padding:10px 12px;font:inherit;font-size:14px}
+textarea{min-height:70px;resize:vertical}
+button{background:var(--gold);color:#131008;border:0;border-radius:10px;padding:9px 16px;font:700 13.5px/1 inherit;font-family:inherit;cursor:pointer}
+button.ghost{background:transparent;color:var(--text);border:1px solid var(--line)}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:18px;margin-bottom:12px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px}
+.row3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-bottom:10px}
+.muted{color:var(--muted);font-size:13px}
+.hide{display:none!important}
+.gate{max-width:420px;margin:60px auto}
+.err{color:#ff9b9b;font-size:13px;min-height:18px}
+.ok{color:#5adc8c;font-size:13px}
+.list .item{display:flex;justify-content:space-between;gap:10px;align-items:center;border-bottom:1px solid var(--line);padding:10px 0;cursor:pointer}
+.list .item:hover{color:var(--gold)}
+.file{display:flex;justify-content:space-between;gap:10px;align-items:center;border-bottom:1px solid var(--line);padding:8px 0;font-size:14px}
+.msg{border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin-bottom:8px;font-size:14px}
+.msg.admin{background:rgba(243,189,54,.07);border-color:rgba(243,189,54,.3)}
+.tag{font-size:11px;border:1px solid var(--line);border-radius:999px;padding:2px 9px;color:var(--muted)}
+.link{word-break:break-all;font-size:12.5px;color:var(--gold);margin-top:6px;display:block}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>صفحات العملاء</h1>
+  <div class="sub">تعمل سجل للعميل، ترفعله ملفات التسليم، تتابع مرحلته، وتبعتله رابط الدخول. <a href="../requests/">طلبات الموقع</a></div>
+
+  <div class="card gate" id="gate">
+    <div class="muted" style="margin-bottom:10px">مفتاح الدخول (نفس مفتاح لوحة الطلبات).</div>
+    <input id="key" type="password" placeholder="مفتاح الدخول">
+    <div class="err" id="gateErr"></div>
+    <div style="margin-top:12px"><button id="gateBtn">دخول</button></div>
+  </div>
+
+  <div id="app" class="hide">
+    <div class="card">
+      <div class="muted" style="margin-bottom:10px">عميل جديد</div>
+      <div class="row"><input id="cName" placeholder="اسم العميل"><input id="cEmail" placeholder="إيميل العميل"></div>
+      <div class="row"><input id="cTitle" placeholder="اسم المشروع"><select id="cStage"><option value="received">استلام الطلب</option><option value="analysis">تحليل</option><option value="build">تنفيذ</option><option value="delivery">تسليم</option></select></div>
+      <textarea id="cSummary" placeholder="ملخص المشروع اللي العميل هيشوفه"></textarea>
+      <div style="margin-top:10px"><button id="createBtn">إنشاء</button></div>
+      <div class="err" id="cErr"></div>
+    </div>
+
+    <div class="card">
+      <div class="muted" style="margin-bottom:8px">العملاء</div>
+      <div class="list" id="clients"></div>
+    </div>
+
+    <div class="card hide" id="detail">
+      <div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center">
+        <h2 id="dTitle" style="font-size:17px">—</h2>
+        <button class="ghost" id="closeDetail">إغلاق</button>
+      </div>
+      <div class="muted" id="dMeta" style="margin-bottom:12px"></div>
+
+      <div class="row3">
+        <select id="dStage">
+          <option value="received">استلام الطلب</option>
+          <option value="analysis">تحليل</option>
+          <option value="build">تنفيذ</option>
+          <option value="delivery">تسليم</option>
+        </select>
+        <button id="stageBtn" class="ghost">تحديث المرحلة</button>
+        <button id="inviteBtn">رابط دخول جديد</button>
+      </div>
+      <div id="inviteBox" class="hide"><span class="link" id="inviteLink"></span><div class="muted" id="inviteNote"></div></div>
+
+      <div style="margin:18px 0 8px" class="muted">ملفات التسليم</div>
+      <div id="dFiles"></div>
+      <div style="margin-top:10px"><input type="file" id="dPicker" accept=".pdf,.docx,.xlsx,.jpg,.jpeg,.png,.webp,.heic,.heif"></div>
+      <div class="err" id="fErr"></div><div class="ok" id="fOk"></div>
+
+      <div style="margin:18px 0 8px" class="muted">الرسائل</div>
+      <div id="dMsgs"></div>
+      <textarea id="dMsg" placeholder="اكتب رسالة للعميل…"></textarea>
+      <div style="margin-top:8px"><button id="msgBtn">إرسال</button></div>
+      <div class="err" id="mErr"></div>
+    </div>
+  </div>
+</div>
+<script>
+(function(){
+  var STORE='mf-admin-key';
+  var STAGES={received:'استلام الطلب',analysis:'تحليل',build:'تنفيذ',delivery:'تسليم'};
+  var $=function(id){return document.getElementById(id)};
+  function key(){return localStorage.getItem(STORE)||''}
+  function esc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;')}
+  function fmt(n){n=Number(n||0);if(n>1048576)return (n/1048576).toFixed(1)+' MB';if(n>1024)return Math.round(n/1024)+' KB';return n+' B'}
+  function api(p,o){o=o||{};o.headers=o.headers||{};o.headers['x-admin-key']=key();if(o.body&&typeof o.body!=='string'){o.headers['content-type']='application/json';o.body=JSON.stringify(o.body);}return fetch(p,o).then(function(r){return r.json().catch(function(){return {ok:false}}).then(function(j){j._s=r.status;return j})})}
+  function gate(msg){$('gate').classList.remove('hide');$('app').classList.add('hide');if(msg)$('gateErr').textContent=msg}
+  var CURRENT=0;
+  function loadList(){
+    api('/api/admin/clients').then(function(j){
+      if(j._s===401){gate('المفتاح غلط.');return;}
+      if(!j.ok){gate('تعذر التحميل.');return;}
+      $('gate').classList.add('hide');$('app').classList.remove('hide');
+      $('clients').innerHTML=j.clients.length? j.clients.map(function(c){
+        return '<div class="item" data-id="'+c.id+'"><div><b>'+esc(c.name)+'</b><div class="muted">'+esc(c.email)+' · '+esc(c.project_title||'—')+'</div></div>'+
+          '<div><span class="tag">'+STAGES[c.stage]+'</span> <span class="tag">'+c.files_count+' ملف</span> <span class="tag">'+c.messages_count+' رسالة</span></div></div>';
+      }).join('') : '<div class="muted">مفيش عملاء بعد.</div>';
+      Array.prototype.forEach.call(document.querySelectorAll('.item[data-id]'),function(el){
+        el.onclick=function(){ openDetail(Number(el.getAttribute('data-id'))); };
+      });
+    }).catch(function(){gate('مشكلة اتصال.')});
+  }
+  function openDetail(id){
+    CURRENT=id;
+    api('/api/admin/clients?id='+id).then(function(j){
+      if(!j.ok){alert('تعذر التحميل');return;}
+      var c=j.client;
+      $('detail').classList.remove('hide');
+      $('dTitle').textContent=c.project_title||c.name;
+      $('dMeta').textContent=c.name+' · '+c.email+' · '+(c.created_at?new Date(c.created_at).toLocaleString('ar-EG'):'');
+      $('dStage').value=c.stage;
+      $('inviteBox').classList.add('hide');
+      $('dFiles').innerHTML=j.files.length? j.files.map(function(f){
+        return '<div class="file"><div>'+esc(f.name)+' <span class="tag">'+(f.kind==='delivery'?'تسليم':'من العميل')+'</span> <span class="muted">'+fmt(f.size_bytes)+' · '+f.status+'</span></div>'+
+          (f.status==='ready'?'<button class="ghost" data-dl="'+f.id+'">تحميل</button>':'')+'</div>';
+      }).join('') : '<div class="muted">مفيش ملفات.</div>';
+      Array.prototype.forEach.call(document.querySelectorAll('[data-dl]'),function(b){
+        b.onclick=function(){api('/api/files/download-url',{method:'POST',body:{id:Number(b.getAttribute('data-dl'))}}).then(function(j){if(j.ok&&j.url)window.location.href=j.url;else alert('تعذر التحميل');});};
+      });
+      $('dMsgs').innerHTML=j.messages.length? j.messages.map(function(m){
+        return '<div class="msg '+(m.author==='admin'?'admin':'')+'"><b>'+(m.author==='admin'?'أنا':'العميل')+':</b> '+esc(m.body).replace(/\n/g,'<br>')+'</div>';
+      }).join('') : '<div class="muted">مفيش رسائل.</div>';
+      $('detail').scrollIntoView({behavior:'smooth',block:'start'});
+    });
+  }
+  $('gateBtn').onclick=function(){var v=$('key').value.trim();if(!v)return;$('gateErr').textContent='';localStorage.setItem(STORE,v);loadList();};
+  $('key').addEventListener('keydown',function(e){if(e.key==='Enter')$('gateBtn').click();});
+  $('createBtn').onclick=function(){
+    $('cErr').textContent='';
+    api('/api/admin/clients',{method:'POST',body:{action:'create',name:$('cName').value,email:$('cEmail').value,project_title:$('cTitle').value,summary:$('cSummary').value,stage:$('cStage').value}}).then(function(j){
+      if(j.ok){$('cName').value='';$('cEmail').value='';$('cTitle').value='';$('cSummary').value='';loadList();openDetail(j.id);}
+      else{$('cErr').textContent='ماتعملش. راجع الاسم والإيميل.';}
+    });
+  };
+  $('closeDetail').onclick=function(){$('detail').classList.add('hide')};
+  $('stageBtn').onclick=function(){
+    api('/api/admin/clients',{method:'POST',body:{action:'update',id:CURRENT,stage:$('dStage').value}}).then(function(j){if(j.ok)loadList();else alert('ماتحفظش');});
+  };
+  $('inviteBtn').onclick=function(){
+    api('/api/admin/clients',{method:'POST',body:{action:'invite',id:CURRENT}}).then(function(j){
+      if(!j.ok){alert('ماتعملش');return;}
+      $('inviteBox').classList.remove('hide');
+      $('inviteLink').textContent=j.link;
+      $('inviteNote').textContent='صالح 7 أيام ولمرة واحدة. ابعته للعميل على واتساب أو إيميل. ('+(j.mail==='sent'?'اتبعت بالإيميل':(j.mail==='skipped'?'الإيميل مش مظبوط لسه':'الإيميل فشل'))+')';
+    });
+  };
+  $('dPicker').onchange=function(){
+    var f=this.files[0]; if(!f) return;
+    $('fErr').textContent='';$('fOk').textContent='';
+    api('/api/files/upload-url',{method:'POST',body:{clientId:CURRENT,name:f.name,mime:f.type,size:f.size,kind:'delivery'}}).then(function(j){
+      if(!j.ok){throw new Error(j.error);}
+      return fetch(j.url,{method:'PUT',headers:{'content-type':f.type},body:f}).then(function(r){if(!r.ok)throw new Error('put');return api('/api/files/confirm',{method:'POST',body:{id:j.id}});});
+    }).then(function(j){
+      if(!j||!j.ok)throw new Error('confirm');
+      $('fOk').textContent='اترفع.'; $('dPicker').value=''; openDetail(CURRENT); loadList();
+    }).catch(function(e){ $('fErr').textContent=(String(e.message)==='file_too_large')?'أكبر من 25 ميجا.':((String(e.message)==='type_not_allowed')?'النوع مش مسموح.':'ماحصلش، جرب تاني.'); });
+  };
+  $('msgBtn').onclick=function(){
+    var v=$('dMsg').value.trim(); if(!v)return;
+    api('/api/admin/clients',{method:'POST',body:{action:'message',id:CURRENT,body:v}}).then(function(j){
+      if(j.ok){$('dMsg').value='';openDetail(CURRENT);loadList();}else{$('mErr').textContent='ماتبعتش.';}
+    });
+  };
+  if(key())loadList();else gate();
+})();
+</script>
+</body>
+</html>
