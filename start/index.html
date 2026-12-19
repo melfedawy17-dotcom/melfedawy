@@ -557,8 +557,9 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 .iq legend{color:#F3BD36;font-weight:600;padding:0 6px;font-size:15px}
 .opt{display:flex;align-items:center;gap:10px;margin:9px 0;color:#F5F7FA;font-size:15px;cursor:pointer}
 .opt input{accent-color:#F3BD36;width:16px;height:16px;flex:0 0 auto}
-.iq input[type=text],.iq input[type=email],.iq textarea{width:100%;background:#090C11;border:1px solid rgba(245,247,250,.12);border-radius:10px;padding:11px 12px;color:#F5F7FA;margin-top:6px;font-family:inherit;font-size:15px}
+.iq input:not([type=radio]):not([type=checkbox]):not([type=file]),.iq textarea{width:100%;background:#090C11;border:1px solid rgba(245,247,250,.12);border-radius:10px;padding:11px 12px;color:#F5F7FA;margin-top:6px;font-family:inherit;font-size:15px}
 .iq textarea{width:100%}
+.iq input[dir=ltr]{text-align:right}
 .iq-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .iq-row label{font-size:13px;color:#A9B2BF}
 @media(max-width:700px){.iq-row{grid-template-columns:1fr}}
@@ -665,11 +666,11 @@ if(f&&f.classList&&f.classList.contains('con-form'))t('whatsapp-form');},true);}
 <fieldset class="iq"><legend>Anything else you want to add? (optional)</legend><textarea name="free_note" rows="5"></textarea></fieldset>
 <fieldset class="iq"><legend>Contact details</legend>
   <div class="iq-row"><label>Name *<input name="name" required></label><label>Email *<input type="email" name="email" required></label></div>
-  <div class="iq-row"><label>WhatsApp<input name="whatsapp"></label><label>Country *<input name="country" required></label></div>
+  <div class="iq-row"><label>WhatsApp<input name="whatsapp" dir="ltr"></label><label>Country *<input name="country" required></label></div>
   <div class="iq-row"><label>City (optional)<input name="city"></label><label>Company / project name (optional)<input name="company"></label></div>
 </fieldset>
 <fieldset class="iq"><legend>Project links (optional)</legend>
-  <div class="iq-row"><label>Project website (optional)<input name="website"></label><label>Instagram (optional)<input name="instagram"></label><label>LinkedIn (optional)<input name="linkedin"></label></div>
+  <div class="iq-row"><label>Project website (optional)<input name="website" dir="ltr"></label><label>Instagram (optional)<input name="instagram" dir="ltr"></label><label>LinkedIn (optional)<input name="linkedin" dir="ltr"></label></div>
 </fieldset>
 <fieldset class="iq iq-magic"><legend>What is the one question you wish I could help you answer before we start?</legend><textarea name="magic_question" rows="3"></textarea></fieldset>
 <fieldset class="iq"><label class="iq-consent"><input type="checkbox" name="consent" required> <span>I agree that the information I provide may be used to understand my project needs and to contact me regarding this consulting request. <a href="../privacy/" target="_blank">Privacy Policy</a></span></label></fieldset>
