@@ -2,13 +2,15 @@
 name: daily-auto-draft
 on:
   schedule:
-    - cron: '0 5 * * *'   # 07:00 بتوقيت القاهرة
+    - cron: '0 5 * * *'   # المحاولة الأولى
+    - cron: '0 6 * * *'   # إعادة محاولة بعد ساعة
+    - cron: '0 8 * * *'   # إعادة محاولة بعد ٣ ساعات
   workflow_dispatch:
     inputs:
       lang:
-        description: 'Language: both | ar | en'
+        description: 'Language: ar | both | en'
         required: false
-        default: 'both'
+        default: 'ar'
         type: choice
         options:
           - both
@@ -39,7 +41,7 @@ jobs:
           SLUG: ${{ steps.t.outputs.slug }}
           IDX: ${{ steps.t.outputs.idx }}
           AUTO_PUBLISH: ${{ secrets.AUTO_PUBLISH }}
-          LANGSEL: ${{ github.event.inputs.lang || 'both' }}
+          LANGSEL: ${{ github.event.inputs.lang || 'ar' }}
         run: |
           python3 - <<'PY'
           import json,os,urllib.request,urllib.error,urllib.parse,base64,datetime
@@ -47,7 +49,7 @@ jobs:
           if not key:
               print('لا يوجد مفتاح GEMINI_KEY — تخطٍ'); raise SystemExit(0)
           topic=os.environ['TOPIC']; slug0=os.environ['SLUG']; repo=os.environ['REPO']
-          sel=os.environ.get('LANGSEL','both') or 'both'
+          sel=os.environ.get('LANGSEL','ar') or 'ar'
           langs=['ar','en'] if sel=='both' else [sel]
           import time as _t
           def gem(model,parts):
@@ -106,6 +108,13 @@ jobs:
           def load_posts():
               idxj=api('content/posts.json')
               return json.loads(base64.b64decode(idxj['content']).decode()) if idxj else []
+          try:
+              _existing=load_posts()
+          except Exception:
+              _existing=[]
+          if 'ar' in langs and any(str(x.get('slug','')).startswith(slug0) and str(x.get('lang','ar'))=='ar' and str(x.get('status'))=='draft' for x in _existing):
+              print('مسودة النهاردة موجودة بالفعل — تخطٍ')
+              raise SystemExit(0)
           def unique_slug(base,posts):
               taken={str(x.get('slug','')) for x in posts}
               if base not in taken: return base
@@ -153,12 +162,6 @@ jobs:
                   try:
                       urllib.request.urlopen('https://api.callmebot.com/whatsapp.php?phone=%2B201146905560&apikey='+cb+'&text='+urllib.parse.quote(msg),timeout=30); print('WA sent')
                   except Exception as e: print('WA fail',e)
-              try:
-                  req=urllib.request.Request('https://formsubmit.co/ajax/m.elfedawy17@gmail.com',
-                    data=json.dumps({'message':msg,'_subject':'مسودة مقال جديدة — بانتظار موافقتك'}).encode(),
-                    headers={'Content-Type':'application/json','Accept':'application/json'})
-                  urllib.request.urlopen(req,timeout=30); print('email sent')
-              except Exception as e: print('email fail',e)
           else:
               print('لم يُنتج أي مسودة: فشل مؤقت من الـAPI. المقال المنشور مش بيتأثر، وده مش محتاج تدخل.')
               raise SystemExit(0)
