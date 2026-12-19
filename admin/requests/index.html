@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>طلبات الموقع — محمد الفداوي</title>
+<style>
+:root{--bg:#090C11;--panel:#111720;--panel2:#0d131b;--line:rgba(255,255,255,.09);--text:#F5F7FA;--muted:#A9B2BF;--gold:#F3BD36;--r:14px}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--text);font:15px/1.7 'Segoe UI',Tahoma,Arial,sans-serif;padding:24px}
+a{color:var(--gold)}
+.wrap{max-width:1100px;margin:0 auto}
+h1{font-size:22px;margin-bottom:4px}
+.sub{color:var(--muted);font-size:13px;margin-bottom:18px}
+.gate{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:26px;max-width:420px;margin:60px auto}
+.gate p{color:var(--muted);font-size:13.5px;margin-bottom:12px}
+input,select{width:100%;background:var(--panel2);border:1px solid var(--line);color:var(--text);border-radius:10px;padding:11px 12px;font:inherit;font-size:14px}
+button{background:var(--gold);color:#131008;border:0;border-radius:10px;padding:10px 18px;font:700 14px/1 inherit;font-family:inherit;cursor:pointer}
+button.ghost{background:transparent;color:var(--text);border:1px solid var(--line)}
+.bar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:16px}
+.counts{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+.pill{border:1px solid var(--line);border-radius:999px;padding:5px 12px;font-size:12.5px;color:var(--muted)}
+.pill b{color:var(--gold)}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:18px;margin-bottom:12px}
+.head{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:flex-start}
+.name{font-weight:700;font-size:16px}
+.meta{color:var(--muted);font-size:12.5px;margin-top:2px}
+.tag{font-size:11.5px;border:1px solid var(--line);border-radius:999px;padding:3px 10px;color:var(--muted)}
+.kv{display:grid;grid-template-columns:130px 1fr;gap:4px 12px;margin-top:12px;font-size:14px}
+.kv dt{color:var(--muted)}
+.kv dd{white-space:pre-wrap}
+.acts{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:12px}
+.acts select{width:auto;min-width:130px}
+.err{color:#ff9b9b;font-size:13px;margin-top:8px;min-height:18px}
+.hide{display:none}
+.st-new{border-color:rgba(243,189,54,.5);color:var(--gold)}
+.st-won{border-color:rgba(90,220,140,.5);color:#5adc8c}
+.st-lost,.st-spam{border-color:rgba(255,120,120,.4);color:#ff9b9b}
+@media(max-width:640px){.kv{grid-template-columns:1fr}.kv dt{margin-top:8px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>طلبات الموقع</h1>
+  <div class="sub">كل طلب جاي من صفحة «ناقش مشروعك» بيتحفظ هنا أول حاجة، وبعد كده تقدر تتابع حالته.</div>
+
+  <div class="gate" id="gate">
+    <p>ادخل مفتاح الدخول بتاعك مرة واحدة. هيتحفظ في المتصفح ده بس.</p>
+    <input id="key" type="password" placeholder="مفتاح الدخول" autocomplete="off">
+    <div class="err" id="gateErr"></div>
+    <div style="margin-top:12px"><button id="gateBtn">دخول</button></div>
+  </div>
+
+  <div id="app" class="hide">
+    <div class="bar">
+      <button id="reload" class="ghost">تحديث</button>
+      <button id="csv" class="ghost">تنزيل CSV</button>
+      <button id="out" class="ghost">خروج</button>
+      <span class="meta" id="stamp"></span>
+    </div>
+    <div class="counts" id="counts"></div>
+    <div id="list"></div>
+  </div>
+</div>
+<script>
+(function(){
+  var KEY_STORE='mf-admin-key';
+  var LABELS={name:'الاسم',email:'الإيميل',whatsapp:'واتساب',country:'الدولة',city:'المدينة',company:'الشركة',website:'الموقع',instagram:'إنستجرام',linkedin:'لينكدإن',nature:'طبيعة المشروع',needs:'الخدمات',stage:'المرحلة',age:'عمر المشروع',team:'الفريق',sales:'المبيعات',markets:'الأسواق',problem:'التحدي',goal:'الهدف',timeline:'التوقيت',story:'وصف المشروع',tried:'ما تم تجربته',compete:'المنافسون',resources:'الموارد',free_note:'ملاحظات',magic_question:'السؤال الأهم'};
+  var STATUS={new:'جديد',contacted:'تم التواصل',quoted:'عرض سعر',won:'تم',lost:'خسرنا',spam:'سبام'};
+  var ROWS=[];
+  var $=function(id){return document.getElementById(id)};
+  function key(){return localStorage.getItem(KEY_STORE)||''}
+  function esc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;')}
+  function api(path,opts){
+    opts=opts||{};opts.headers=opts.headers||{};opts.headers['x-admin-key']=key();
+    return fetch(path,opts).then(function(r){return r.json().catch(function(){return {ok:false}}).then(function(j){j._status=r.status;return j})});
+  }
+  function showGate(msg){$('gate').classList.remove('hide');$('app').classList.add('hide');if(msg)$('gateErr').textContent=msg;}
+  function load(){
+    $('gateErr').textContent='';
+    api('/api/admin/requests?limit=200').then(function(j){
+      if(j._status===401){showGate('المفتاح غلط أو انتهى.');return;}
+      if(!j.ok){showGate('تعذر التحميل، جرب تاني.');return;}
+      ROWS=j.rows||[];
+      $('gate').classList.add('hide');$('app').classList.remove('hide');
+      render(j.counts||[]);
+    }).catch(function(){showGate('مشكلة في الاتصال.');});
+  }
+  function render(counts){
+    var c={};counts.forEach(function(x){c[x.status]=x.n});
+    var html='<span class="pill">إجمالي <b>'+(ROWS.length)+'</b></span>';
+    Object.keys(STATUS).forEach(function(k){if(c[k])html+='<span class="pill">'+STATUS[k]+' <b>'+c[k]+'</b></span>';});
+    $('counts').innerHTML=html;
+    $('stamp').textContent='آخر تحديث: '+new Date().toLocaleString('ar-EG');
+    $('list').innerHTML=ROWS.map(function(r){
+      var wa=r.phone?('https://wa.me/'+String(r.phone).replace(/[^0-9]/g,'')+'?text='+encodeURIComponent('مرحبًا '+r.name+'، بخصوص طلبك من الموقع')):'';
+      var kv=Object.keys(LABELS).filter(function(k){return r[k]&&k!=='name'&&k!=='email'}).map(function(k){return '<dt>'+LABELS[k]+'</dt><dd>'+esc(r[k])+'</dd>'}).join('');
+      var opts=Object.keys(STATUS).map(function(k){return '<option value="'+k+'"'+(r.status===k?' selected':'')+'>'+STATUS[k]+'</option>'}).join('');
+      return '<div class="card" data-id="'+r.id+'">'+
+        '<div class="head"><div><div class="name">#'+r.id+' — '+esc(r.name||'بدون اسم')+'</div>'+
+        '<div class="meta">'+esc(r.country||'')+(r.created_at?' · '+new Date(r.created_at).toLocaleString('ar-EG'):'')+' · '+esc(r.source||'')+'</div></div>'+
+        '<span class="tag st-'+(r.status||'new')+'">'+(STATUS[r.status]||r.status||'جديد')+'</span></div>'+
+        '<div class="acts"><a class="tag" href="mailto:'+esc(r.email)+'">'+esc(r.email||'')+'</a>'+(wa?'<a class="tag" href="'+wa+'" target="_blank" rel="noopener">واتساب</a>':'')+'</div>'+
+        '<dl class="kv">'+kv+'</dl>'+
+        '<div class="acts"><select data-status="'+r.id+'">'+opts+'</select></div>'+
+        '</div>';
+    }).join('')||'<div class="card">مفيش طلبات لحد الآن.</div>';
+    Array.prototype.forEach.call(document.querySelectorAll('select[data-status]'),function(sel){
+      sel.onchange=function(){
+        var id=sel.getAttribute('data-status');
+        api('/api/admin/requests',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({id:Number(id),status:sel.value})})
+          .then(function(j){if(j.ok){load()}else{alert('ماتحفظش، جرب تاني')}});
+      };
+    });
+  }
+  function csv(){
+    var cols=['id','created_at','status','name','email','phone','country','city','company','website','instagram','linkedin','nature','needs','stage','age','team','sales','markets','problem','goal','timeline','story','tried','compete','resources','free_note','magic_question','source'];
+    var lines=[cols.join(',')];
+    ROWS.forEach(function(r){lines.push(cols.map(function(c){var v=r[c]==null?'':String(r[c]);return '"'+v.replace(/"/g,'""')+'"'}).join(','))});
+    var blob=new Blob(["\ufeff"+lines.join('\n')],{type:'text/csv;charset=utf-8'});
+    var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='requests-'+new Date().toISOString().slice(0,10)+'.csv';a.click();
+  }
+  $('gateBtn').onclick=function(){var v=$('key').value.trim();if(!v){$('gateErr').textContent='اكتب المفتاح.';return;}localStorage.setItem(KEY_STORE,v);load();};
+  $('key').addEventListener('keydown',function(e){if(e.key==='Enter')$('gateBtn').click();});
+  $('reload').onclick=load;
+  $('csv').onclick=csv;
+  $('out').onclick=function(){localStorage.removeItem(KEY_STORE);showGate('');};
+  if(key())load();else showGate('');
+})();
+</script>
+</body>
+</html>

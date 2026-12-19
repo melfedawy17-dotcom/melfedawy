@@ -1,0 +1,9 @@
+{
+  "name": "melfedawy-site",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Mohamed Elfedawy consulting site",
+  "dependencies": {
+    "@neondatabase/serverless": "^1.2.2"
+  }
+}
