@@ -63,6 +63,56 @@ function adminOk(req) {
   return crypto.timingSafeEqual(a, b);
 }
 
+/* ---------- admin cookie sessions ---------- */
+
+const ADMIN_COOKIE = 'mf_admin';
+const ADMIN_SESSION_DAYS = 90;
+
+function hashToken(t) {
+  return crypto.createHash('sha256').update(String(t || '')).digest('hex');
+}
+
+function cookieValue(req, name) {
+  const raw = (req.headers && req.headers.cookie) || '';
+  const parts = raw.split(';');
+  for (const p of parts) {
+    const i = p.indexOf('=');
+    if (i === -1) continue;
+    if (p.slice(0, i).trim() !== name) continue;
+    try { return decodeURIComponent(p.slice(i + 1).trim()); } catch (e) { return null; }
+  }
+  return null;
+}
+
+async function adminAuth(req) {
+  if (adminOk(req)) return { ok: true, via: 'key' };
+  const tok = cookieValue(req, ADMIN_COOKIE);
+  if (!tok) return { ok: false, via: null };
+  try {
+    const rows = await sql`SELECT id FROM admin_sessions
+      WHERE token_hash = ${hashToken(tok)} AND revoked_at IS NULL AND expires_at > now()`;
+    if (!rows.length) return { ok: false, via: null };
+    return { ok: true, via: 'cookie', sessionId: Number(rows[0].id) };
+  } catch (e) {
+    return { ok: false, via: null };
+  }
+}
+
+function adminCookieHeader(value, maxAgeSec) {
+  return [
+    ADMIN_COOKIE + '=' + value,
+    'Path=/',
+    'HttpOnly',
+    'Secure',
+    'SameSite=Lax',
+    'Max-Age=' + maxAgeSec
+  ].join('; ');
+}
+
+function clearAdminCookieHeader() {
+  return ADMIN_COOKIE + '=; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=0';
+}
+
 /* ---------- client sessions ---------- */
 
 const COOKIE = 'mf_client';
@@ -263,6 +313,8 @@ async function sendMail(opts) {
 
 module.exports = {
   sql, str, isEmail, hashIp, clientIp, esc, fieldRows, sendMail, LABELS, mailConfigured,
-  adminOk, readSession, makeSession, cookieHeader, COOKIE,
+  adminOk, adminAuth, adminCookieHeader, clearAdminCookieHeader, cookieValue, hashToken,
+  ADMIN_COOKIE, ADMIN_SESSION_DAYS,
+  readSession, makeSession, cookieHeader, COOKIE,
   MAX_FILE, ALLOWED, checkUpload, extOf, presignPut, presignGet, headObject, deleteObject
 };

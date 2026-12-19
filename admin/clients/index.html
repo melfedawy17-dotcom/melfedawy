@@ -179,7 +179,14 @@ button.ghost{background:transparent;color:var(--text);border:1px solid var(--lin
       if(j.ok){$('dMsg').value='';openDetail(CURRENT);loadList();}else{$('mErr').textContent='ماتبعتش.';}
     });
   };
-  if(key())loadList();else gate();
+  function boot(){
+    fetch('/api/admin/session',{credentials:'same-origin'}).then(function(r){return r.json().catch(function(){return {ok:false}}).then(function(j){j._s=r.status;return j})}).then(function(j){
+      if(j.ok){$('gate').classList.add('hide');$('app').classList.remove('hide');loadList();return;}
+      if(key()){loadList();return;}
+      gate('');
+    }).catch(function(){ if(key())loadList(); else gate(''); });
+  }
+  boot();
 })();
 </script>
 </body>

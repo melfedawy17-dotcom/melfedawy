@@ -1,23 +1,14 @@
 'use strict';
 
 const crypto = require('crypto');
-const { sql, str } = require('../_lib');
-
-function keyOk(req) {
-  const expected = process.env.ADMIN_KEY || '';
-  const got = String(req.headers['x-admin-key'] || '');
-  if (!expected || !got) return false;
-  const a = Buffer.from(expected);
-  const b = Buffer.from(got);
-  if (a.length !== b.length) return false;
-  return crypto.timingSafeEqual(a, b);
-}
+const { sql, str, adminAuth } = require('../_lib');
 
 module.exports = async function handler(req, res) {
   res.setHeader('Cache-Control', 'no-store');
   res.setHeader('Content-Type', 'application/json; charset=utf-8');
 
-  if (!keyOk(req)) {
+  const auth = await adminAuth(req);
+  if (!auth.ok) {
     res.status(401).json({ ok: false, error: 'unauthorized' });
     return;
   }

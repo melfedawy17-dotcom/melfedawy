@@ -2,7 +2,7 @@
 
 const crypto = require('crypto');
 const {
-  sql, str, adminOk, readSession, checkUpload, presignPut, extOf
+  sql, str, adminAuth, readSession, checkUpload, presignPut, extOf
 } = require('../_lib');
 
 module.exports = async function handler(req, res) {
@@ -14,7 +14,7 @@ module.exports = async function handler(req, res) {
   if (typeof body === 'string') { try { body = JSON.parse(body); } catch (e) { body = null; } }
   if (!body || typeof body !== 'object') { res.status(400).json({ ok: false, error: 'bad_body' }); return; }
 
-  const isAdmin = adminOk(req);
+  const isAdmin = (await adminAuth(req)).ok;
   const session = isAdmin ? null : readSession(req);
   if (!isAdmin && !session) { res.status(401).json({ ok: false, error: 'unauthorized' }); return; }
 

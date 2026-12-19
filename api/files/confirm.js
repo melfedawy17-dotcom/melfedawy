@@ -1,6 +1,6 @@
 'use strict';
 
-const { sql, adminOk, readSession, headObject, deleteObject, MAX_FILE } = require('../_lib');
+const { sql, adminAuth, readSession, headObject, deleteObject, MAX_FILE } = require('../_lib');
 
 module.exports = async function handler(req, res) {
   res.setHeader('Cache-Control', 'no-store');
@@ -12,7 +12,7 @@ module.exports = async function handler(req, res) {
   const id = Number((body && body.id) || 0);
   if (!id) { res.status(400).json({ ok: false, error: 'bad_id' }); return; }
 
-  const isAdmin = adminOk(req);
+  const isAdmin = (await adminAuth(req)).ok;
   const session = isAdmin ? null : readSession(req);
   if (!isAdmin && !session) { res.status(401).json({ ok: false, error: 'unauthorized' }); return; }
 

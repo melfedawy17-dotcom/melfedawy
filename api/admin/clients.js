@@ -1,7 +1,7 @@
 'use strict';
 
 const crypto = require('crypto');
-const { sql, str, isEmail, adminOk, sendMail, mailConfigured } = require('../_lib');
+const { sql, str, isEmail, adminAuth, sendMail, mailConfigured } = require('../_lib');
 
 const STAGES = ['received', 'analysis', 'build', 'delivery'];
 
@@ -17,7 +17,8 @@ function baseUrl(req) {
 module.exports = async function handler(req, res) {
   res.setHeader('Cache-Control', 'no-store');
   res.setHeader('Content-Type', 'application/json; charset=utf-8');
-  if (!adminOk(req)) { res.status(401).json({ ok: false, error: 'unauthorized' }); return; }
+  const auth = await adminAuth(req);
+  if (!auth.ok) { res.status(401).json({ ok: false, error: 'unauthorized' }); return; }
 
   try {
     if (req.method === 'GET') {

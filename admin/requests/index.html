@@ -46,7 +46,7 @@ button.ghost{background:transparent;color:var(--text);border:1px solid var(--lin
   <div class="sub">كل طلب جاي من صفحة «ناقش مشروعك» بيتحفظ هنا أول حاجة، وبعد كده تقدر تتابع حالته.</div>
 
   <div class="gate" id="gate">
-    <p>ادخل مفتاح الدخول بتاعك مرة واحدة. هيتحفظ في المتصفح ده بس.</p>
+    <p>لو فتحت رابط الدخول من واتساب، الصفحة دي هتفتح لوحدها ومش هتحتاج حاجة. ولو مش داخل، اكتب مفتاح الدخول هنا.</p>
     <input id="key" type="password" placeholder="مفتاح الدخول" autocomplete="off">
     <div class="err" id="gateErr"></div>
     <div style="margin-top:12px"><button id="gateBtn">دخول</button></div>
@@ -126,8 +126,18 @@ button.ghost{background:transparent;color:var(--text);border:1px solid var(--lin
   $('key').addEventListener('keydown',function(e){if(e.key==='Enter')$('gateBtn').click();});
   $('reload').onclick=load;
   $('csv').onclick=csv;
-  $('out').onclick=function(){localStorage.removeItem(KEY_STORE);showGate('');};
-  if(key())load();else showGate('');
+  $('out').onclick=function(){
+    localStorage.removeItem(KEY_STORE);
+    fetch('/api/admin/session',{method:'POST',headers:{'content-type':'application/json'},credentials:'same-origin',body:JSON.stringify({action:'revoke'})}).catch(function(){}).then(function(){showGate('تم الخروج من المتصفح ده.');});
+  };
+  function boot(){
+    fetch('/api/admin/session',{credentials:'same-origin'}).then(function(r){return r.json().catch(function(){return {ok:false}}).then(function(j){j._s=r.status;return j})}).then(function(j){
+      if(j.ok){$('gate').classList.add('hide');$('app').classList.remove('hide');load();return;}
+      if(key()){load();return;}
+      showGate('');
+    }).catch(function(){ if(key())load(); else showGate(''); });
+  }
+  boot();
 })();
 </script>
 </body>
