@@ -562,5 +562,14 @@
   "status": "published",
   "cover": "assets/img/covers/cover-ai-2026-12-20.svg",
   "url": "/ar/insights/ai-2026-12-20.html"
+ },
+ {
+  "slug": "ai-2026-12-20-expansion",
+  "title": "توظيف أول موظف: متى ولمن وكيف تحسبها؟",
+  "excerpt": "دليلك العملي كصاحب بزنس مصري عشان تعرف امتى تاخد خطوة التوظيف الأولى وتتحكم في حساباتك صح.",
+  "date": "2026-12-20",
+  "lang": "ar",
+  "status": "draft",
+  "cover": "assets/img/covers/c02.webp"
  }
 ]
