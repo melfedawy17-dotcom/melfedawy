@@ -581,5 +581,14 @@
   "status": "published",
   "cover": "assets/img/covers/cover-ai-2026-12-21.svg",
   "url": "/ar/insights/ai-2026-12-21.html"
+ },
+ {
+  "slug": "ai-2026-12-21-expansion",
+  "title": "أتمتة العمليات الصغيرة: أين تبدأ بدون ميزانية تقنية؟",
+  "excerpt": "تعرف على طريقة تنظيم وتسهيل الشغل اليومي في شركتك الصغيرة من غير ما تدفع مليم في برامج معقدة، وابدأ خطوة بخطوة باللي متاح معاك.",
+  "date": "2026-12-21",
+  "lang": "ar",
+  "status": "draft",
+  "cover": "assets/img/covers/c03.webp"
  }
 ]
