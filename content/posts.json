@@ -600,5 +600,14 @@
   "status": "published",
   "cover": "assets/img/covers/cover-ai-2026-12-22.svg",
   "url": "/ar/insights/ai-2026-12-22.html"
+ },
+ {
+  "slug": "ai-2026-12-22-expansion",
+  "title": "إزاي تقيس شغلك من غير معادلات معقدة",
+  "excerpt": "دليل عملي لمستشار الأعمال محمد الفداوي لمساعدة أصحاب المشاريع على متابعة الأداء اليومي بأدوات سهلة وبسيطة.",
+  "date": "2026-12-22",
+  "lang": "ar",
+  "status": "draft",
+  "cover": "assets/img/covers/c04.webp"
  }
 ]
