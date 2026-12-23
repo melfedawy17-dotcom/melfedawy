@@ -619,5 +619,14 @@
   "status": "published",
   "cover": "assets/img/covers/cover-ai-2026-12-23.svg",
   "url": "/ar/insights/ai-2026-12-23.html"
+ },
+ {
+  "slug": "ai-2026-12-23-expansion",
+  "title": "دخول سوق خليجي جديد: ما الذي يختلف عن السوق المصري؟",
+  "excerpt": "دخول سوق خليجي جديد: ما الذي يختلف عن السوق المصري؟",
+  "date": "2026-12-23",
+  "lang": "ar",
+  "status": "draft",
+  "cover": "assets/img/covers/c05.webp"
  }
 ]
