@@ -638,5 +638,14 @@
   "status": "published",
   "cover": "assets/img/covers/cover-ai-2026-12-24.svg",
   "url": "/ar/insights/ai-2026-12-24.html"
+ },
+ {
+  "slug": "ai-2026-12-24-expansion",
+  "title": "التصدير خطوة صفر: جاهزية المنتج قبل جاهزية السوق",
+  "excerpt": "تعرف إزاي تجهز منتجك صح قبل ما تفكر في فتح أسواق بره مصر، وازاي تحسب تكاليفك بدقة من غير مفاجآت.",
+  "date": "2026-12-24",
+  "lang": "ar",
+  "status": "draft",
+  "cover": "assets/img/covers/c06.webp"
  }
 ]
