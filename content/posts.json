@@ -657,5 +657,14 @@
   "status": "published",
   "cover": "assets/img/covers/cover-ai-2026-12-25.svg",
   "url": "/ar/insights/ai-2026-12-25.html"
+ },
+ {
+  "slug": "ai-2026-12-25-expansion",
+  "title": "إزاي تخلي اللي اشترى منك مرة يرجع يشتري تاني بجد",
+  "excerpt": "دليل عملي من محمد الفداوي لمساعدتك على بناء علاقة مستمرة مع عملائك وزيادة مبيعاتك بطريقة بسيطة ومن غير تعقيد.",
+  "date": "2026-12-25",
+  "lang": "ar",
+  "status": "draft",
+  "cover": "assets/img/covers/c07.webp"
  }
 ]
