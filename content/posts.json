@@ -647,5 +647,15 @@
   "lang": "ar",
   "status": "draft",
   "cover": "assets/img/covers/c06.webp"
+ },
+ {
+  "slug": "ai-2026-12-25",
+  "title": "أرخص عميل هو اللي اشترى منك قبل كده: إزاي ترجّع القايمة اللي عندك",
+  "excerpt": "عميل جديد بيكلفك إعلان، وعميل قديم بيكلفك رسالة. مثال بـ٤٠٠ عميل قديم ونسبة رجوع ١٥ في المية، وإزاي تعمل عرض كل ٣ شهور وتقيسه.",
+  "date": "2026-12-25",
+  "lang": "ar",
+  "status": "published",
+  "cover": "assets/img/covers/cover-ai-2026-12-25.svg",
+  "url": "/ar/insights/ai-2026-12-25.html"
  }
 ]
