@@ -676,5 +676,14 @@
   "status": "published",
   "cover": "assets/img/covers/cover-ai-2026-12-26.svg",
   "url": "/ar/insights/ai-2026-12-26.html"
+ },
+ {
+  "slug": "ai-2026-12-26-expansion",
+  "title": "تقييم فرصة امتياز تجاري: قائمة فحص عملية",
+  "excerpt": "دليلك العملي لفحص أي فرصة فرانشيسكو قبل توقيع عقود ملزمة وضياع رأس المال.",
+  "date": "2026-12-26",
+  "lang": "ar",
+  "status": "draft",
+  "cover": "assets/img/covers/c08.webp"
  }
 ]
