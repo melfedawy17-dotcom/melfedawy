@@ -666,5 +666,15 @@
   "lang": "ar",
   "status": "draft",
   "cover": "assets/img/covers/c07.webp"
+ },
+ {
+  "slug": "ai-2026-12-26",
+  "title": "الـIRR مش وعد: الرقم اللي في الدراسة بيتحسب من فرضياتك إنت",
+  "excerpt": "نفس المشروع بأربع سيناريوهات: من ٣١ في المية لـ٨ في المية لمجرد تغيير سعر البيع ١٠ في المية. وإزاي تختبر رقم الدراسة في ٢٠ دقيقة.",
+  "date": "2026-12-26",
+  "lang": "ar",
+  "status": "published",
+  "cover": "assets/img/covers/cover-ai-2026-12-26.svg",
+  "url": "/ar/insights/ai-2026-12-26.html"
  }
 ]
