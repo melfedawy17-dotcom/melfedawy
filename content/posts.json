@@ -714,5 +714,14 @@
   "status": "published",
   "cover": "assets/img/covers/cover-ai-2026-12-28.svg",
   "url": "/ar/insights/ai-2026-12-28.html"
+ },
+ {
+  "slug": "ai-2026-12-28-expansion",
+  "title": "دراسة الجدوى البنكية: ما الذي يبحث عنه الممول فعلًا؟",
+  "excerpt": "تعرف على الأسرار اللي بيقرأ بيها مدير البنك دراسة الجدوى بتاعتك وإزاي تثبت له إن مشروعك يقدر يسدد القرض.",
+  "date": "2026-12-28",
+  "lang": "ar",
+  "status": "draft",
+  "cover": "assets/img/covers/c10.webp"
  }
 ]
