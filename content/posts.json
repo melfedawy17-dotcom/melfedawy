@@ -752,5 +752,14 @@
   "status": "published",
   "cover": "assets/img/covers/cover-ai-2026-12-30.svg",
   "url": "/ar/insights/ai-2026-12-30.html"
+ },
+ {
+  "slug": "ai-2026-12-30-expansion",
+  "title": "خطة التسويق الأولى بميزانية محدودة: قنوات تستحق البدء",
+  "excerpt": "دليلك العملي كصاحب بزنس صغير في مصر لبناء أول خطة تسويق بمصاريف بسيطة وأدوات تقدر تديرها بنفسك من غير مغامرة مالية.",
+  "date": "2026-12-30",
+  "lang": "ar",
+  "status": "draft",
+  "cover": "assets/img/covers/c12.webp"
  }
 ]
