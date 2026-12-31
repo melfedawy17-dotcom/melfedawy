@@ -771,5 +771,14 @@
   "status": "published",
   "cover": "assets/img/covers/cover-ai-2026-12-31.svg",
   "url": "/ar/insights/ai-2026-12-31.html"
+ },
+ {
+  "slug": "ai-2026-12-31-expansion",
+  "title": "من مشروع فردي إلى منشأة: متى تؤسس كياناتك الرسمية؟",
+  "excerpt": "دليل عملي لمساعدتك على معرفة التوقيت الصح للتحول من الشغل الفردي لتأسيس شركة رسمية تحمي شغلك وتكبره.",
+  "date": "2026-12-31",
+  "lang": "ar",
+  "status": "draft",
+  "cover": "assets/img/covers/c13.webp"
  }
 ]
