@@ -790,5 +790,14 @@
   "status": "published",
   "cover": "assets/img/covers/cover-ai-2027-01-01.svg",
   "url": "/ar/insights/ai-2027-01-01.html"
+ },
+ {
+  "slug": "ai-2027-01-02",
+  "title": "هل فكرة مشروعك تستحق التنفيذ؟ 5 أسئلة تجيب قبل ما تصرف جنيه",
+  "excerpt": "دليلك العملي لفحص أفكار المشاريع قبل دفع أي مصاريف، مع حسابات بسيطة تحميك من الخسارة.",
+  "date": "2027-01-02",
+  "lang": "ar",
+  "status": "draft",
+  "cover": "assets/img/covers/c01.webp"
  }
 ]
